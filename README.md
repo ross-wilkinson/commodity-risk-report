@@ -27,3 +27,9 @@ specifications on 2026-12-08.
   option prices. *Journal of Business* 1978;51(4):621–651.
 - Historical probabilities: empirical (non-parametric) distribution of past moves over the same horizon,
   from days at a similar price level. No normal-distribution assumption.
+
+## Updating the page
+
+GitHub Pages lets browsers cache files for 10 minutes. When `report.js`, `report-model.js` or the CSS
+changes, bump the `?v=` tag in `web/index.html` and in the import at the top of `web/report.js`, so
+visitors get the matching files straight away. `report.json` is always fetched fresh.
