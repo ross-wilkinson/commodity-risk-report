@@ -151,3 +151,4 @@ footer p { margin: 0 0 8px; }
   .chip { font-size: 13px; }
 }
 #detail { scroll-margin-top: 96px; }
+html { scroll-padding-top: 96px; }
