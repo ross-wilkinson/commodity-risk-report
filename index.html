@@ -3,71 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Commodity Risk Check</title>
+  <title>Commodity Options Risk Report</title>
+  <meta name="description" content="How a rules-based engine checked nine commodity futures on one morning, and why it said no to most trades. Not investment advice." />
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="report.css" />
 </head>
 <body>
-  <div class="disclaimer" role="note">
-    <strong>Not investment advice.</strong> Selling options carries a substantial risk of loss, including losses larger
-    than the credit you receive. This is a teaching tool. It knows nothing about you, your account or the market today.
-  </div>
+  <aside class="disclaimer" aria-label="Disclaimer">
+    <strong>Not investment advice.</strong> Trading futures and options carries a substantial risk of loss.
+    This report describes one past morning. It is not a recommendation to buy or sell anything.
+  </aside>
 
   <main>
     <header>
-      <p class="eyebrow">Commodity options &middot; public edition</p>
-      <h1>Is the market overpaying for fear?</h1>
+      <p class="eyebrow" id="eyebrow">Commodity options &middot; snapshot</p>
+      <h1>Commodity options risk report</h1>
       <p class="lede">
-        Most of the time, option prices are fair. They are informed forecasts. Now and then fear pushes a price too
-        far, and the market pays more for protection than history says it needs. This page checks one trade against
-        26 years of prices. Some months it will find no edge, and skipping is the right call.
+        Option prices are the market’s informed forecast of how far a price might move. Most months that forecast
+        is fair. Now and then fear or exuberance pushes it too far. My engine looks for those moments, and it is
+        built to say no far more often than yes.
       </p>
+      <p class="lede" id="intro"></p>
     </header>
 
-    <section class="panel" aria-labelledby="trade-heading">
-      <h2 id="trade-heading">The trade</h2>
-      <form id="trade" class="grid">
-        <label>Commodity <select id="symbol"></select></label>
-        <label>Spread
-          <select id="side">
-            <option value="put">Put credit spread (loses if price falls)</option>
-            <option value="call">Call credit spread (loses if price rises)</option>
-          </select>
-        </label>
-        <label>Days to expiry <input id="dte" type="number" min="7" max="90" step="1" value="30" /></label>
-        <label>Futures price now <input id="price" type="number" step="any" value="70" /></label>
-        <label>Short strike <input id="short" type="number" step="any" value="62" /></label>
-        <label>Long strike <input id="long" type="number" step="any" value="60" /></label>
-        <label>Credit received (price points) <input id="credit" type="number" step="any" value="0.2" /></label>
-        <label>Account balance (USD) <input id="balance" type="number" step="100" value="25000" /></label>
-        <label>Most you'll risk per trade (%) <input id="risk" type="number" step="0.5" min="0.5" max="10" value="2" /></label>
-      </form>
-      <p class="note" id="units"></p>
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <dl class="stats summary" id="summary"></dl>
     </section>
 
-    <section class="panel verdict" aria-live="polite" id="verdict"></section>
-
-    <section class="panel" aria-labelledby="curve-heading">
-      <h2 id="curve-heading">How often has a move this big happened?</h2>
-      <p class="note" id="curve-caption"></p>
-      <div id="curve"></div>
+    <section class="panel" aria-labelledby="board-heading">
+      <h2 id="board-heading">Every trade the engine checked</h2>
+      <p class="note">
+        Each commodity has two possible trades. One loses money if the price falls; the other loses if it rises.
+        Select a result to see why.
+      </p>
+      <div class="board-wrap">
+        <table class="board" id="board">
+          <thead>
+            <tr><th scope="col">Commodity</th><th scope="col">If the price falls</th><th scope="col">If the price rises</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="panel" aria-labelledby="size-heading">
-      <h2 id="size-heading">Sizing</h2>
-      <dl id="sizing" class="stats"></dl>
+    <section class="panel detail" id="detail" aria-labelledby="detail-heading" tabindex="-1">
+      <div class="pickers">
+        <div class="segmented" role="radiogroup" aria-label="Commodity" id="commodity-picker"></div>
+        <div class="segmented" role="radiogroup" aria-label="Trade direction" id="side-picker"></div>
+      </div>
+      <h2 id="detail-heading"></h2>
+      <p class="detail-sub" id="detail-sub"></p>
+      <p class="verdict-line" id="verdict-line"></p>
+
+      <figure class="chart">
+        <figcaption>
+          <strong id="chart-title"></strong>
+          <span class="note" id="chart-caption"></span>
+        </figcaption>
+        <ul class="legend" aria-hidden="true">
+          <li><span class="swatch hist"></span>History</li>
+          <li><span class="swatch market"></span>Option prices</li>
+        </ul>
+        <div class="chart-box" id="chart"></div>
+        <p class="note" id="chart-read"></p>
+        <details class="table-view">
+          <summary>Show the numbers</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Chart numbers"><table id="chart-table"></table></div>
+        </details>
+      </figure>
+
+      <h3>The five checks</h3>
+      <ol class="gates" id="gates"></ol>
+
+      <details class="season" id="season">
+        <summary>Analyst notes on the seasonal flags</summary>
+        <p class="note">My working notes on why each month is flagged for this direction. Some terms are technical.</p>
+        <p id="season-note"></p>
+      </details>
     </section>
 
-    <section class="panel limits">
-      <h2>What this leaves out</h2>
-      <ul>
-        <li>It treats a loss as all or nothing. A price that ends between your strikes loses only part of the width.</li>
-        <li>It uses front-month closes. The jump when one contract rolls into the next shows up as a price move.</li>
-        <li>History only covers the moves that happened. A crisis bigger than any since 2000 is not in the table.</li>
-        <li>It ignores commissions, slippage, margin calls and early assignment.</li>
-      </ul>
-      <p class="note" id="asof"></p>
+    <section class="panel prose" aria-labelledby="checks-heading">
+      <h2 id="checks-heading">How the checks work</h2>
+      <p>
+        Every trade here sells an option spread. The seller collects money up front. They keep it if the price
+        stays on the right side of a chosen level, called the strike. The engine picks that strike, then runs five checks.
+      </p>
+      <dl class="rules">
+        <dt>1. Price level</dt>
+        <dd>Where today’s price sits in its 20-year range. A trade that loses if prices fall gets a caution at the
+          65th percentile or higher. A trade that loses if prices rise gets a caution at the 35th or lower.</dd>
+        <dt>2. Pricing edge</dt>
+        <dd>What the option pays, divided by the average loss in past windows of the same length. Below 1.0 times
+          fails. Below 1.5 times, or an edge under $200 a contract, is a caution.</dd>
+        <dt>3. Season</dt>
+        <dd>Each commodity and month carries a flag: avoid, neutral or prefer. Avoid fails. Neutral grain and soft
+          trades get a caution during harvest or delivery season.</dd>
+        <dt>4. Cushion</dt>
+        <dd>How often the price got halfway to the strike at some point before expiry. That kind of move raises
+          margin and can force an early exit. 40% or more is a caution; 55% or more fails. A strike under 6% away is
+          also a caution.</dd>
+        <dt>5. Room in the account</dt>
+        <dd>Whether the account can hold at least one contract within its limits. No more than 25% of the account
+          can go to one commodity, or 40% to a related group such as grains.</dd>
+      </dl>
+      <p><strong>The verdict.</strong> Any fail rules the trade out. Two or more cautions halve the size. Anything
+        else passes. The rules were written down before this snapshot was taken.</p>
     </section>
+
+    <section class="panel prose" aria-labelledby="method-heading">
+      <h2 id="method-heading">Where the numbers come from</h2>
+      <p>
+        <strong>History.</strong> For each commodity, the engine looks at past days when the price sat at a similar
+        level. It counts how often the price ended at least a given distance lower, or higher, after the same number
+        of days. It counts real outcomes and assumes no bell curve, so fat tails stay fat. The shaded band shows how
+        much that count could wobble with a different sample.
+      </p>
+      <p>
+        <strong>Option prices.</strong> The second line is read from that morning’s option prices across many
+        strikes, using a standard method (Breeden and Litzenberger, 1978). It shows the chance the market itself
+        assigns to each move.
+      </p>
+      <p>
+        <strong>The gap.</strong> Option prices usually sit above history. Sellers carry the risk, so buyers pay a
+        premium for protection. The engine only trades when that premium is large enough to survive the five checks.
+      </p>
+    </section>
+
+    <section class="panel limits" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What this report leaves out</h2>
+      <ul id="limits"></ul>
+    </section>
+
+    <footer class="note">
+      <p id="footer-asof"></p>
+      <p>
+        By Ross Wilkinson. The engine is private. This page is built from an exported summary that holds only
+        probabilities, percentiles and check results. Want to test your own numbers?
+        <a href="calculator.html">Try the risk calculator</a>.
+      </p>
+      <p><strong>STRICTLY NOT INVESTMENT ADVICE.</strong> Trading commodity futures and options carries substantial
+        risk of loss. Never risk money you cannot afford to lose.</p>
+    </footer>
   </main>
-  <script type="module" src="app.js"></script>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script type="module" src="report.js"></script>
 </body>
 </html>
