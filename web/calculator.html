@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Commodity Risk Calculator</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="disclaimer" aria-label="Disclaimer">
+    <strong>Not investment advice.</strong> Selling options carries a substantial risk of loss, including losses larger
+    than the credit you receive. This is a teaching tool. It knows nothing about you, your account or the market today.
+  </aside>
+
+  <main>
+    <header>
+      <p class="eyebrow"><a href="index.html">&larr; Risk report</a> &middot; Commodity options calculator</p>
+      <h1>Is the market overpaying for fear?</h1>
+      <p class="lede">
+        Most of the time, option prices are fair. They are informed forecasts. Now and then fear pushes a price too
+        far, and the market pays more for protection than history says it needs. This page checks one trade against
+        26 years of prices. Some months it will find no edge, and skipping is the right call.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="trade-heading">
+      <h2 id="trade-heading">The trade</h2>
+      <form id="trade" class="grid">
+        <label>Commodity <select id="symbol"></select></label>
+        <label>Spread
+          <select id="side">
+            <option value="put">Put credit spread (loses if price falls)</option>
+            <option value="call">Call credit spread (loses if price rises)</option>
+          </select>
+        </label>
+        <label>Days to expiry <input id="dte" type="number" min="7" max="90" step="1" value="30" /></label>
+        <label>Futures price now <input id="price" type="number" step="any" value="70" /></label>
+        <label>Short strike <input id="short" type="number" step="any" value="62" /></label>
+        <label>Long strike <input id="long" type="number" step="any" value="60" /></label>
+        <label>Credit received (price points) <input id="credit" type="number" step="any" value="0.2" /></label>
+        <label>Account balance (USD) <input id="balance" type="number" step="100" value="25000" /></label>
+        <label>Most you'll risk per trade (%) <input id="risk" type="number" step="0.5" min="0.5" max="10" value="2" /></label>
+      </form>
+      <p class="note" id="units"></p>
+    </section>
+
+    <section class="panel verdict" aria-live="polite" id="verdict"></section>
+
+    <section class="panel" aria-labelledby="curve-heading">
+      <h2 id="curve-heading">How often has a move this big happened?</h2>
+      <p class="note" id="curve-caption"></p>
+      <div id="curve"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="size-heading">
+      <h2 id="size-heading">Sizing</h2>
+      <dl id="sizing" class="stats"></dl>
+    </section>
+
+    <section class="panel limits">
+      <h2>What this leaves out</h2>
+      <ul>
+        <li>It treats a loss as all or nothing. A price that ends between your strikes loses only part of the width.</li>
+        <li>It uses front-month closes. The jump when one contract rolls into the next shows up as a price move.</li>
+        <li>History only covers the moves that happened. A crisis bigger than any since 2000 is not in the table.</li>
+        <li>It ignores commissions, slippage, margin calls and early assignment.</li>
+      </ul>
+      <p class="note" id="asof"></p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

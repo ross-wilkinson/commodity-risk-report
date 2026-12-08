@@ -1,0 +1,4787 @@
+{
+ "schema_version": 1,
+ "snapshot_date": "2026-11-17",
+ "sample_account": {
+  "balance_usd": 50000,
+  "open_positions": 0,
+  "note": "Hypothetical account used only for the capacity check."
+ },
+ "commodities": [
+  {
+   "symbol": "CL",
+   "name": "Crude oil (WTI)",
+   "exchange": "NYMEX",
+   "expiry_date": "2026-12-16",
+   "days_to_expiry": 29,
+   "price_percentile": 0.691,
+   "price_level": "HIGH",
+   "history_start": "2018-01-24",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "WARN",
+      "pricing_edge": "PASS",
+      "season": "FAIL",
+      "cushion": "FAIL",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 5.15,
+      "touch_probability": 0.573,
+      "short_strike_distance_pct": 4.3,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "AVOID",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Nov-Dec: the OPEC+ year-end decision season sits on top of crude's historically weak Q4, and December is the site of the 2014 and 2018 crashes, with thin holiday liquidity amplifying them. PREFER Feb, Apr and May: refiners rebuild crude ahead of driving season into peak spring turnaround, and this is the year's genuine low-surprise window \u2014 no hurricanes, OPEC dormant between its December and June meetings. September is NOT flagged despite being the clearest bearish month in the physical calendar (turnaround plus the post-Labor-Day demand cliff plus the climatological hurricane peak): the down-drift is real in the body but probability at the short-strike band edge sits within threshold, so the effect does not reach the strike being underwritten. Aug and Oct are in-sample too and read NEUTRAL the same way \u2014 what the sample statistics do not capture is the catastrophic hurricane tail itself: a landfall-scale disruption is infrequent enough that a 26-year window has not repeated it often enough to move the tail-probability statistic, so that risk stays live even though the flag reads NEUTRAL.",
+     "horizon_days": 29,
+     "history_windows": 2098,
+     "independent_windows": 104.9,
+     "curve": [
+      {
+       "distance_pct": 1.35,
+       "historical": 0.345,
+       "historical_lo": 0.3009,
+       "historical_hi": 0.392,
+       "market": 0.4817
+      },
+      {
+       "distance_pct": 1.94,
+       "historical": 0.2907,
+       "historical_lo": 0.2491,
+       "historical_hi": 0.3361,
+       "market": 0.4616
+      },
+      {
+       "distance_pct": 2.53,
+       "historical": 0.2417,
+       "historical_lo": 0.203,
+       "historical_hi": 0.2851,
+       "market": 0.4516
+      },
+      {
+       "distance_pct": 3.11,
+       "historical": 0.1992,
+       "historical_lo": 0.1636,
+       "historical_hi": 0.2403,
+       "market": 0.4315
+      },
+      {
+       "distance_pct": 3.7,
+       "historical": 0.1639,
+       "historical_lo": 0.1314,
+       "historical_hi": 0.2026,
+       "market": 0.4065
+      },
+      {
+       "distance_pct": 4.29,
+       "historical": 0.1338,
+       "historical_lo": 0.1044,
+       "historical_hi": 0.17,
+       "market": 0.3814
+      },
+      {
+       "distance_pct": 4.87,
+       "historical": 0.1092,
+       "historical_lo": 0.0827,
+       "historical_hi": 0.1429,
+       "market": 0.3663
+      },
+      {
+       "distance_pct": 5.46,
+       "historical": 0.0923,
+       "historical_lo": 0.068,
+       "historical_hi": 0.124,
+       "market": 0.3513
+      },
+      {
+       "distance_pct": 6.05,
+       "historical": 0.0778,
+       "historical_lo": 0.0557,
+       "historical_hi": 0.1076,
+       "market": 0.3312
+      },
+      {
+       "distance_pct": 6.64,
+       "historical": 0.0677,
+       "historical_lo": 0.0473,
+       "historical_hi": 0.0961,
+       "market": 0.3111
+      },
+      {
+       "distance_pct": 7.22,
+       "historical": 0.0577,
+       "historical_lo": 0.039,
+       "historical_hi": 0.0844,
+       "market": 0.2961
+      },
+      {
+       "distance_pct": 7.81,
+       "historical": 0.0476,
+       "historical_lo": 0.0309,
+       "historical_hi": 0.0726,
+       "market": 0.276
+      },
+      {
+       "distance_pct": 8.4,
+       "historical": 0.0404,
+       "historical_lo": 0.0253,
+       "historical_hi": 0.064,
+       "market": 0.2609
+      },
+      {
+       "distance_pct": 8.98,
+       "historical": 0.0347,
+       "historical_lo": 0.0209,
+       "historical_hi": 0.057,
+       "market": 0.2459
+      },
+      {
+       "distance_pct": 9.57,
+       "historical": 0.029,
+       "historical_lo": 0.0167,
+       "historical_hi": 0.0499,
+       "market": 0.2258
+      },
+      {
+       "distance_pct": 10.16,
+       "historical": 0.0243,
+       "historical_lo": 0.0133,
+       "historical_hi": 0.044,
+       "market": 0.2158
+      },
+      {
+       "distance_pct": 10.75,
+       "historical": 0.0225,
+       "historical_lo": 0.012,
+       "historical_hi": 0.0417,
+       "market": 0.1957
+      },
+      {
+       "distance_pct": 11.33,
+       "historical": 0.0207,
+       "historical_lo": 0.0107,
+       "historical_hi": 0.0394,
+       "market": 0.1806
+      },
+      {
+       "distance_pct": 11.92,
+       "historical": 0.0188,
+       "historical_lo": 0.0095,
+       "historical_hi": 0.037,
+       "market": 0.1756
+      },
+      {
+       "distance_pct": 12.51,
+       "historical": 0.0175,
+       "historical_lo": 0.0086,
+       "historical_hi": 0.0353,
+       "market": 0.1606
+      },
+      {
+       "distance_pct": 13.09,
+       "historical": 0.0163,
+       "historical_lo": 0.0078,
+       "historical_hi": 0.0337,
+       "market": 0.1455
+      },
+      {
+       "distance_pct": 13.68,
+       "historical": 0.0151,
+       "historical_lo": 0.0071,
+       "historical_hi": 0.0321,
+       "market": 0.1355
+      },
+      {
+       "distance_pct": 14.27,
+       "historical": 0.0139,
+       "historical_lo": 0.0063,
+       "historical_hi": 0.0304,
+       "market": 0.1254
+      },
+      {
+       "distance_pct": 14.86,
+       "historical": 0.0127,
+       "historical_lo": 0.0055,
+       "historical_hi": 0.0288,
+       "market": 0.1154
+      },
+      {
+       "distance_pct": 15.44,
+       "historical": 0.0119,
+       "historical_lo": 0.0051,
+       "historical_hi": 0.0277,
+       "market": 0.1054
+      },
+      {
+       "distance_pct": 16.03,
+       "historical": 0.0113,
+       "historical_lo": 0.0047,
+       "historical_hi": 0.0269,
+       "market": 0.0903
+      },
+      {
+       "distance_pct": 16.62,
+       "historical": 0.0107,
+       "historical_lo": 0.0044,
+       "historical_hi": 0.026,
+       "market": 0.0803
+      },
+      {
+       "distance_pct": 17.2,
+       "historical": 0.0101,
+       "historical_lo": 0.004,
+       "historical_hi": 0.0251,
+       "market": 0.0753
+      },
+      {
+       "distance_pct": 17.79,
+       "historical": 0.0095,
+       "historical_lo": 0.0037,
+       "historical_hi": 0.0243,
+       "market": 0.0703
+      },
+      {
+       "distance_pct": 18.38,
+       "historical": 0.0088,
+       "historical_lo": 0.0033,
+       "historical_hi": 0.0234,
+       "market": 0.0652
+      },
+      {
+       "distance_pct": 18.97,
+       "historical": 0.0082,
+       "historical_lo": 0.003,
+       "historical_hi": 0.0225,
+       "market": 0.0552
+      },
+      {
+       "distance_pct": 19.55,
+       "historical": 0.0076,
+       "historical_lo": 0.0027,
+       "historical_hi": 0.0216,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 20.14,
+       "historical": 0.007,
+       "historical_lo": 0.0024,
+       "historical_hi": 0.0207,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 20.73,
+       "historical": 0.0065,
+       "historical_lo": 0.0021,
+       "historical_hi": 0.0199,
+       "market": 0.0452
+      },
+      {
+       "distance_pct": 21.32,
+       "historical": 0.0059,
+       "historical_lo": 0.0018,
+       "historical_hi": 0.019,
+       "market": 0.0401
+      },
+      {
+       "distance_pct": 21.9,
+       "historical": 0.0053,
+       "historical_lo": 0.0016,
+       "historical_hi": 0.0182,
+       "market": 0.0351
+      },
+      {
+       "distance_pct": 22.49,
+       "historical": 0.0048,
+       "historical_lo": 0.0013,
+       "historical_hi": 0.0173,
+       "market": 0.0301
+      },
+      {
+       "distance_pct": 23.08,
+       "historical": 0.0042,
+       "historical_lo": 0.0011,
+       "historical_hi": 0.0165,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 23.66,
+       "historical": 0.0037,
+       "historical_lo": 0.0009,
+       "historical_hi": 0.0156,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 24.25,
+       "historical": 0.0031,
+       "historical_lo": 0.0006,
+       "historical_hi": 0.0147,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 24.84,
+       "historical": 0.0025,
+       "historical_lo": 0.0005,
+       "historical_hi": 0.0137,
+       "market": 0.0201
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "APPROVED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "PASS",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 3.32,
+      "touch_probability": 0.476,
+      "short_strike_distance_pct": 6.3,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": "PREFER Jul, Sep and Dec: the fall demand cliff and Q4's December low are down-moves, safe for short calls \u2014 the opposite-lens reading of the same physical calendar. November stays unflagged: its Q4 down-drift is real in central tendency but the OPEC year-end decision sits directly underneath it, and a surprise cut (Nov 2016 spiked WTI ~8% intraday) is not in the tail statistic.",
+     "horizon_days": 29,
+     "history_windows": 2098,
+     "independent_windows": 104.9,
+     "curve": [
+      {
+       "distance_pct": 1.59,
+       "historical": 0.389,
+       "historical_lo": 0.3433,
+       "historical_hi": 0.4367,
+       "market": 0.4115
+      },
+      {
+       "distance_pct": 2.17,
+       "historical": 0.3374,
+       "historical_lo": 0.2936,
+       "historical_hi": 0.3842,
+       "market": 0.3964
+      },
+      {
+       "distance_pct": 2.76,
+       "historical": 0.292,
+       "historical_lo": 0.2503,
+       "historical_hi": 0.3375,
+       "market": 0.3814
+      },
+      {
+       "distance_pct": 3.35,
+       "historical": 0.255,
+       "historical_lo": 0.2154,
+       "historical_hi": 0.299,
+       "market": 0.3563
+      },
+      {
+       "distance_pct": 3.93,
+       "historical": 0.2194,
+       "historical_lo": 0.1823,
+       "historical_hi": 0.2617,
+       "market": 0.3412
+      },
+      {
+       "distance_pct": 4.52,
+       "historical": 0.1886,
+       "historical_lo": 0.1539,
+       "historical_hi": 0.229,
+       "market": 0.3211
+      },
+      {
+       "distance_pct": 5.11,
+       "historical": 0.1602,
+       "historical_lo": 0.128,
+       "historical_hi": 0.1986,
+       "market": 0.3011
+      },
+      {
+       "distance_pct": 5.7,
+       "historical": 0.1398,
+       "historical_lo": 0.1097,
+       "historical_hi": 0.1764,
+       "market": 0.291
+      },
+      {
+       "distance_pct": 6.28,
+       "historical": 0.1225,
+       "historical_lo": 0.0944,
+       "historical_hi": 0.1576,
+       "market": 0.276
+      },
+      {
+       "distance_pct": 6.87,
+       "historical": 0.1086,
+       "historical_lo": 0.0822,
+       "historical_hi": 0.1423,
+       "market": 0.2609
+      },
+      {
+       "distance_pct": 7.46,
+       "historical": 0.0948,
+       "historical_lo": 0.0702,
+       "historical_hi": 0.1268,
+       "market": 0.2459
+      },
+      {
+       "distance_pct": 8.04,
+       "historical": 0.0812,
+       "historical_lo": 0.0586,
+       "historical_hi": 0.1115,
+       "market": 0.2358
+      },
+      {
+       "distance_pct": 8.63,
+       "historical": 0.0707,
+       "historical_lo": 0.0498,
+       "historical_hi": 0.0995,
+       "market": 0.2208
+      },
+      {
+       "distance_pct": 9.22,
+       "historical": 0.0602,
+       "historical_lo": 0.0411,
+       "historical_hi": 0.0874,
+       "market": 0.2108
+      },
+      {
+       "distance_pct": 9.81,
+       "historical": 0.0497,
+       "historical_lo": 0.0326,
+       "historical_hi": 0.0751,
+       "market": 0.1957
+      },
+      {
+       "distance_pct": 10.39,
+       "historical": 0.0443,
+       "historical_lo": 0.0283,
+       "historical_hi": 0.0686,
+       "market": 0.1806
+      },
+      {
+       "distance_pct": 10.98,
+       "historical": 0.0413,
+       "historical_lo": 0.026,
+       "historical_hi": 0.0651,
+       "market": 0.1806
+      },
+      {
+       "distance_pct": 11.57,
+       "historical": 0.0384,
+       "historical_lo": 0.0237,
+       "historical_hi": 0.0615,
+       "market": 0.1706
+      },
+      {
+       "distance_pct": 12.16,
+       "historical": 0.0358,
+       "historical_lo": 0.0218,
+       "historical_hi": 0.0584,
+       "market": 0.1505
+      },
+      {
+       "distance_pct": 12.74,
+       "historical": 0.0342,
+       "historical_lo": 0.0206,
+       "historical_hi": 0.0564,
+       "market": 0.1405
+      },
+      {
+       "distance_pct": 13.33,
+       "historical": 0.0326,
+       "historical_lo": 0.0194,
+       "historical_hi": 0.0545,
+       "market": 0.1405
+      },
+      {
+       "distance_pct": 13.92,
+       "historical": 0.031,
+       "historical_lo": 0.0182,
+       "historical_hi": 0.0525,
+       "market": 0.1305
+      },
+      {
+       "distance_pct": 14.5,
+       "historical": 0.0295,
+       "historical_lo": 0.017,
+       "historical_hi": 0.0505,
+       "market": 0.1204
+      },
+      {
+       "distance_pct": 15.09,
+       "historical": 0.028,
+       "historical_lo": 0.0159,
+       "historical_hi": 0.0487,
+       "market": 0.1204
+      },
+      {
+       "distance_pct": 15.68,
+       "historical": 0.027,
+       "historical_lo": 0.0152,
+       "historical_hi": 0.0474,
+       "market": 0.1104
+      },
+      {
+       "distance_pct": 16.27,
+       "historical": 0.026,
+       "historical_lo": 0.0145,
+       "historical_hi": 0.0461,
+       "market": 0.1004
+      },
+      {
+       "distance_pct": 16.85,
+       "historical": 0.0249,
+       "historical_lo": 0.0137,
+       "historical_hi": 0.0449,
+       "market": 0.0953
+      },
+      {
+       "distance_pct": 17.44,
+       "historical": 0.0239,
+       "historical_lo": 0.013,
+       "historical_hi": 0.0436,
+       "market": 0.0903
+      },
+      {
+       "distance_pct": 18.03,
+       "historical": 0.0229,
+       "historical_lo": 0.0123,
+       "historical_hi": 0.0423,
+       "market": 0.0903
+      },
+      {
+       "distance_pct": 18.61,
+       "historical": 0.0219,
+       "historical_lo": 0.0116,
+       "historical_hi": 0.041,
+       "market": 0.0853
+      },
+      {
+       "distance_pct": 19.2,
+       "historical": 0.0209,
+       "historical_lo": 0.0109,
+       "historical_hi": 0.0397,
+       "market": 0.0753
+      },
+      {
+       "distance_pct": 19.79,
+       "historical": 0.0199,
+       "historical_lo": 0.0102,
+       "historical_hi": 0.0384,
+       "market": 0.0703
+      },
+      {
+       "distance_pct": 20.38,
+       "historical": 0.019,
+       "historical_lo": 0.0096,
+       "historical_hi": 0.0372,
+       "market": 0.0652
+      },
+      {
+       "distance_pct": 20.96,
+       "historical": 0.0181,
+       "historical_lo": 0.009,
+       "historical_hi": 0.036,
+       "market": 0.0703
+      },
+      {
+       "distance_pct": 21.55,
+       "historical": 0.0172,
+       "historical_lo": 0.0084,
+       "historical_hi": 0.0348,
+       "market": 0.0652
+      },
+      {
+       "distance_pct": 22.14,
+       "historical": 0.0163,
+       "historical_lo": 0.0078,
+       "historical_hi": 0.0336,
+       "market": 0.0552
+      },
+      {
+       "distance_pct": 22.72,
+       "historical": 0.0154,
+       "historical_lo": 0.0072,
+       "historical_hi": 0.0324,
+       "market": 0.0552
+      },
+      {
+       "distance_pct": 23.31,
+       "historical": 0.0145,
+       "historical_lo": 0.0067,
+       "historical_hi": 0.0312,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 23.9,
+       "historical": 0.0136,
+       "historical_lo": 0.0061,
+       "historical_hi": 0.03,
+       "market": 0.0452
+      },
+      {
+       "distance_pct": 24.49,
+       "historical": 0.0127,
+       "historical_lo": 0.0056,
+       "historical_hi": 0.0288,
+       "market": 0.0401
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "NG",
+   "name": "Natural gas",
+   "exchange": "NYMEX",
+   "expiry_date": "2026-12-28",
+   "days_to_expiry": 41,
+   "price_percentile": 0.462,
+   "price_level": "MID",
+   "history_start": "2017-03-14",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "APPROVED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "PASS",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 6.11,
+      "touch_probability": 0.454,
+      "short_strike_distance_pct": 5.7,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 2,
+      "sample_account_contracts_after_verdict": 2
+     },
+     "seasonal_note": "AVOID Jan-Mar: the engine conditions on expiry month, and through that lens NG puts behave as a momentum market \u2014 the winter weather premium priced into the option deflates through expiry, and that elevation persists at the OTM distance actually sold (downside probability at the band edge runs roughly +6 to +22 points above baseline across the three months, among the largest put-side signals in the study). PREFER May-Jun (shoulder-low rebound into the summer ramp) and Oct-Nov (pre-winter rally), all four with visibly thin down-tails. July is not flagged: its post-spring pullback is a genuine central-tendency down-drift, but probability at the band edge sits at baseline, so the effect never reaches the strike. December is the NEUTRAL month worth manual attention \u2014 a warm-December premium collapse is a live and under-sampled downside tail.",
+     "horizon_days": 41,
+     "history_windows": 2319,
+     "independent_windows": 80.0,
+     "curve": [
+      {
+       "distance_pct": 1.46,
+       "historical": 0.3594,
+       "historical_lo": 0.3087,
+       "historical_hi": 0.4134,
+       "market": 0.598
+      },
+      {
+       "distance_pct": 2.87,
+       "historical": 0.2569,
+       "historical_lo": 0.212,
+       "historical_hi": 0.3075,
+       "market": 0.5679
+      },
+      {
+       "distance_pct": 4.28,
+       "historical": 0.1785,
+       "historical_lo": 0.1404,
+       "historical_hi": 0.2243,
+       "market": 0.5528
+      },
+      {
+       "distance_pct": 4.56,
+       "historical": 0.1672,
+       "historical_lo": 0.1303,
+       "historical_hi": 0.2121,
+       "market": 0.5277
+      },
+      {
+       "distance_pct": 4.84,
+       "historical": 0.156,
+       "historical_lo": 0.1203,
+       "historical_hi": 0.1999,
+       "market": 0.5277
+      },
+      {
+       "distance_pct": 5.69,
+       "historical": 0.1339,
+       "historical_lo": 0.1009,
+       "historical_hi": 0.1757,
+       "market": 0.5151
+      },
+      {
+       "distance_pct": 7.09,
+       "historical": 0.1072,
+       "historical_lo": 0.0778,
+       "historical_hi": 0.1459,
+       "market": 0.5025
+      },
+      {
+       "distance_pct": 7.94,
+       "historical": 0.0921,
+       "historical_lo": 0.065,
+       "historical_hi": 0.1289,
+       "market": 0.4824
+      },
+      {
+       "distance_pct": 8.5,
+       "historical": 0.085,
+       "historical_lo": 0.0591,
+       "historical_hi": 0.1208,
+       "market": 0.4257
+      },
+      {
+       "distance_pct": 12.73,
+       "historical": 0.045,
+       "historical_lo": 0.0272,
+       "historical_hi": 0.0737,
+       "market": 0.4071
+      },
+      {
+       "distance_pct": 14.13,
+       "historical": 0.0369,
+       "historical_lo": 0.0211,
+       "historical_hi": 0.0637,
+       "market": 0.3417
+      },
+      {
+       "distance_pct": 15.54,
+       "historical": 0.0296,
+       "historical_lo": 0.0159,
+       "historical_hi": 0.0545,
+       "market": 0.3166
+      },
+      {
+       "distance_pct": 16.95,
+       "historical": 0.0235,
+       "historical_lo": 0.0117,
+       "historical_hi": 0.0467,
+       "market": 0.2328
+      },
+      {
+       "distance_pct": 23.99,
+       "historical": 0.0038,
+       "historical_lo": 0.0008,
+       "historical_hi": 0.0187,
+       "market": 0.2044
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "PASS",
+      "season": "FAIL",
+      "cushion": "PASS",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 3.35,
+      "touch_probability": 0.383,
+      "short_strike_distance_pct": 7.0,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "AVOID",
+      "sample_account_contracts": 2,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Oct-Dec: pre-winter positioning, storage-adequacy scares and first-cold-snap fears drive the genuine upside-risk window for call sellers, October carrying the fattest up-tail in the sample. PREFER Mar and Jul, where upside is measurably suppressed. PREFER Feb is the flag in this file that most deserves a second look: an earlier pass deliberately held Jan-Feb unflagged because Winter Storm Uri-type freeze-off events (Feb 2021) create catastrophic, thin-sample upside spikes that even a 26-year record cannot reliably average away, and the mechanical rule does not encode that judgment. February's suppressed up-tail is real in-sample; the catastrophe case is not in the sample. May-Jun are unflagged despite a real injection-season advance \u2014 it is a grind rather than a spike, and leaves probability at the strike distance sold at baseline.",
+     "horizon_days": 41,
+     "history_windows": 2319,
+     "independent_windows": 80.0,
+     "curve": [
+      {
+       "distance_pct": 1.35,
+       "historical": 0.3533,
+       "historical_lo": 0.3029,
+       "historical_hi": 0.4072,
+       "market": 0.3434
+      },
+      {
+       "distance_pct": 1.63,
+       "historical": 0.3303,
+       "historical_lo": 0.2809,
+       "historical_hi": 0.3836,
+       "market": 0.3518
+      },
+      {
+       "distance_pct": 2.76,
+       "historical": 0.2539,
+       "historical_lo": 0.2092,
+       "historical_hi": 0.3044,
+       "market": 0.3518
+      },
+      {
+       "distance_pct": 4.17,
+       "historical": 0.1925,
+       "historical_lo": 0.153,
+       "historical_hi": 0.2393,
+       "market": 0.335
+      },
+      {
+       "distance_pct": 4.45,
+       "historical": 0.1832,
+       "historical_lo": 0.1446,
+       "historical_hi": 0.2294,
+       "market": 0.3015
+      },
+      {
+       "distance_pct": 5.57,
+       "historical": 0.152,
+       "historical_lo": 0.1168,
+       "historical_hi": 0.1956,
+       "market": 0.3015
+      },
+      {
+       "distance_pct": 6.98,
+       "historical": 0.1277,
+       "historical_lo": 0.0954,
+       "historical_hi": 0.1688,
+       "market": 0.2864
+      },
+      {
+       "distance_pct": 8.39,
+       "historical": 0.1072,
+       "historical_lo": 0.0778,
+       "historical_hi": 0.1459,
+       "market": 0.2728
+      },
+      {
+       "distance_pct": 8.95,
+       "historical": 0.0994,
+       "historical_lo": 0.0712,
+       "historical_hi": 0.1372,
+       "market": 0.2613
+      },
+      {
+       "distance_pct": 9.8,
+       "historical": 0.0877,
+       "historical_lo": 0.0614,
+       "historical_hi": 0.1239,
+       "market": 0.245
+      },
+      {
+       "distance_pct": 11.21,
+       "historical": 0.0701,
+       "historical_lo": 0.0469,
+       "historical_hi": 0.1036,
+       "market": 0.2412
+      },
+      {
+       "distance_pct": 12.61,
+       "historical": 0.0568,
+       "historical_lo": 0.0363,
+       "historical_hi": 0.0879,
+       "market": 0.2312
+      },
+      {
+       "distance_pct": 14.02,
+       "historical": 0.0488,
+       "historical_lo": 0.03,
+       "historical_hi": 0.0782,
+       "market": 0.2178
+      },
+      {
+       "distance_pct": 14.3,
+       "historical": 0.0471,
+       "historical_lo": 0.0288,
+       "historical_hi": 0.0763,
+       "market": 0.2345
+      },
+      {
+       "distance_pct": 14.86,
+       "historical": 0.0439,
+       "historical_lo": 0.0263,
+       "historical_hi": 0.0723,
+       "market": 0.201
+      },
+      {
+       "distance_pct": 15.43,
+       "historical": 0.0413,
+       "historical_lo": 0.0244,
+       "historical_hi": 0.0692,
+       "market": 0.201
+      },
+      {
+       "distance_pct": 16.55,
+       "historical": 0.0366,
+       "historical_lo": 0.0209,
+       "historical_hi": 0.0633,
+       "market": 0.2211
+      },
+      {
+       "distance_pct": 16.84,
+       "historical": 0.0354,
+       "historical_lo": 0.02,
+       "historical_hi": 0.0618,
+       "market": 0.1759
+      },
+      {
+       "distance_pct": 17.68,
+       "historical": 0.0318,
+       "historical_lo": 0.0174,
+       "historical_hi": 0.0573,
+       "market": 0.1608
+      },
+      {
+       "distance_pct": 18.24,
+       "historical": 0.0294,
+       "historical_lo": 0.0158,
+       "historical_hi": 0.0543,
+       "market": 0.1867
+      },
+      {
+       "distance_pct": 19.65,
+       "historical": 0.0235,
+       "historical_lo": 0.0117,
+       "historical_hi": 0.0466,
+       "market": 0.1843
+      },
+      {
+       "distance_pct": 19.93,
+       "historical": 0.0223,
+       "historical_lo": 0.0109,
+       "historical_hi": 0.045,
+       "market": 0.1508
+      },
+      {
+       "distance_pct": 20.78,
+       "historical": 0.0204,
+       "historical_lo": 0.0097,
+       "historical_hi": 0.0425,
+       "market": 0.1508
+      },
+      {
+       "distance_pct": 21.06,
+       "historical": 0.0198,
+       "historical_lo": 0.0093,
+       "historical_hi": 0.0418,
+       "market": 0.201
+      },
+      {
+       "distance_pct": 21.34,
+       "historical": 0.0192,
+       "historical_lo": 0.0089,
+       "historical_hi": 0.041,
+       "market": 0.201
+      },
+      {
+       "distance_pct": 21.62,
+       "historical": 0.0186,
+       "historical_lo": 0.0085,
+       "historical_hi": 0.0402,
+       "market": 0.1508
+      },
+      {
+       "distance_pct": 22.47,
+       "historical": 0.0169,
+       "historical_lo": 0.0074,
+       "historical_hi": 0.0378,
+       "market": 0.1508
+      },
+      {
+       "distance_pct": 23.87,
+       "historical": 0.014,
+       "historical_lo": 0.0057,
+       "historical_hi": 0.0338,
+       "market": 0.134
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "ZC",
+   "name": "Corn",
+   "exchange": "CBOT",
+   "expiry_date": "2026-12-24",
+   "days_to_expiry": 37,
+   "price_percentile": 0.593,
+   "price_level": "MID",
+   "history_start": "2021-12-15",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": false,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "FAIL",
+      "season": "PASS",
+      "cushion": "FAIL",
+      "capacity": "FAIL"
+     },
+     "metrics": {
+      "coverage_ratio": null,
+      "touch_probability": null,
+      "short_strike_distance_pct": null,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 0,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Jul-Aug: the June weather premium erodes through pollination in the typical year (the median July path is down, despite the fat drought up-tail), and August's post-pollination break deepens it as the first survey-based yield estimate clarifies crop size. PREFER Jan-Mar, May and Nov-Dec: this is corn's classic shape \u2014 a harvest low, a grind higher through winter and spring on acreage-battle and planting-weather premium building, and a post-harvest basing phase once supply pressure is spent. Sep-Oct are unflagged and worth manual attention: harvest supply pressure is real, and the Sep-1 quarterly stocks report is the crop year's most consequential scheduled two-sided shock.",
+     "horizon_days": 37,
+     "history_windows": 1180,
+     "independent_windows": 45.4,
+     "curve": [
+      {
+       "distance_pct": 23.04,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0213,
+       "market": null
+      },
+      {
+       "distance_pct": 24.12,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0213,
+       "market": 0.0
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.35,
+      "touch_probability": 0.494,
+      "short_strike_distance_pct": 4.1,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 6,
+      "sample_account_contracts_after_verdict": 3
+     },
+     "seasonal_note": "AVOID Jan and Oct: the December-low rally into the mid-January report cluster (final production estimate, Dec-1 stocks and January WASDE all land together \u2014 the 'January surprise'), and the harvest-low rebound as harvest selling exhausts and demand and basis step in. August is NEUTRAL (-0.0201): the post-pollination decline that hurts put sellers does not thin the call side's tail enough to act on. PREFER May deserves scrutiny before use \u2014 the measured up-tail is suppressed, but May is peak planting into the first new-crop WASDE with prices often near the seasonal high and genuinely two-sided planting-weather risk, so the mechanism does not corroborate the statistic here. July is unflagged and carries the real drought-year silking-spike risk (2012-type) that no 26-year sample averages away.",
+     "horizon_days": 37,
+     "history_windows": 1180,
+     "independent_windows": 45.4,
+     "curve": [
+      {
+       "distance_pct": 1.9,
+       "historical": 0.2762,
+       "historical_lo": 0.2155,
+       "historical_hi": 0.3463,
+       "market": 0.3265
+      },
+      {
+       "distance_pct": 2.98,
+       "historical": 0.2095,
+       "historical_lo": 0.156,
+       "historical_hi": 0.2754,
+       "market": 0.2511
+      },
+      {
+       "distance_pct": 4.06,
+       "historical": 0.144,
+       "historical_lo": 0.0998,
+       "historical_hi": 0.2034,
+       "market": 0.1946
+      },
+      {
+       "distance_pct": 5.15,
+       "historical": 0.1026,
+       "historical_lo": 0.066,
+       "historical_hi": 0.1561,
+       "market": 0.1444
+      },
+      {
+       "distance_pct": 6.23,
+       "historical": 0.0754,
+       "historical_lo": 0.0448,
+       "historical_hi": 0.1239,
+       "market": 0.1067
+      },
+      {
+       "distance_pct": 7.32,
+       "historical": 0.0593,
+       "historical_lo": 0.033,
+       "historical_hi": 0.1044,
+       "market": 0.0691
+      },
+      {
+       "distance_pct": 8.4,
+       "historical": 0.0463,
+       "historical_lo": 0.0238,
+       "historical_hi": 0.088,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 9.49,
+       "historical": 0.0385,
+       "historical_lo": 0.0186,
+       "historical_hi": 0.078,
+       "market": 0.044
+      },
+      {
+       "distance_pct": 10.57,
+       "historical": 0.0326,
+       "historical_lo": 0.0148,
+       "historical_hi": 0.0703,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 11.65,
+       "historical": 0.0284,
+       "historical_lo": 0.0122,
+       "historical_hi": 0.0647,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 12.74,
+       "historical": 0.0232,
+       "historical_lo": 0.0091,
+       "historical_hi": 0.0575,
+       "market": 0.0188
+      },
+      {
+       "distance_pct": 13.82,
+       "historical": 0.0173,
+       "historical_lo": 0.006,
+       "historical_hi": 0.0492,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 14.91,
+       "historical": 0.0115,
+       "historical_lo": 0.0032,
+       "historical_hi": 0.0406,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 18.16,
+       "historical": 0.0041,
+       "historical_lo": 0.0006,
+       "historical_hi": 0.0287,
+       "market": 0.0072
+      },
+      {
+       "distance_pct": 22.49,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0213,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 23.58,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0213,
+       "market": -0.0
+      },
+      {
+       "distance_pct": 24.66,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0213,
+       "market": -0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "ZS",
+   "name": "Soybeans",
+   "exchange": "CBOT",
+   "expiry_date": "2026-12-24",
+   "days_to_expiry": 37,
+   "price_percentile": 0.634,
+   "price_level": "MID",
+   "history_start": "2021-11-16",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "FAIL",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 0.98,
+      "touch_probability": 0.521,
+      "short_strike_distance_pct": 4.6,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 3,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Jul-Oct, the strongest and most coherent downside block in the whole study: the good-crop selloff begins as the July weather market resolves benignly, August's pod-fill climax delivers it (the modal outcome once moisture is adequate), and September-October run straight into harvest supply pressure and the Sep-1 stocks report, with the seasonal low classically printing in October. PREFER Jan and Mar-Jun (South American weather premium, recovery off the harvest low, and US planting-season support) and Nov-Dec (post-harvest recovery as central-Brazil pod-fill opens).",
+     "horizon_days": 37,
+     "history_windows": 1200,
+     "independent_windows": 46.1,
+     "curve": [
+      {
+       "distance_pct": 1.33,
+       "historical": 0.3822,
+       "historical_lo": 0.3144,
+       "historical_hi": 0.4548,
+       "market": 0.4112
+      },
+      {
+       "distance_pct": 2.14,
+       "historical": 0.322,
+       "historical_lo": 0.2581,
+       "historical_hi": 0.3932,
+       "market": 0.3233
+      },
+      {
+       "distance_pct": 2.96,
+       "historical": 0.2521,
+       "historical_lo": 0.1943,
+       "historical_hi": 0.3201,
+       "market": 0.2449
+      },
+      {
+       "distance_pct": 3.77,
+       "historical": 0.1872,
+       "historical_lo": 0.1371,
+       "historical_hi": 0.2504,
+       "market": 0.1821
+      },
+      {
+       "distance_pct": 4.59,
+       "historical": 0.1276,
+       "historical_lo": 0.0866,
+       "historical_hi": 0.1841,
+       "market": 0.1256
+      },
+      {
+       "distance_pct": 5.4,
+       "historical": 0.0839,
+       "historical_lo": 0.0516,
+       "historical_hi": 0.1335,
+       "market": 0.0848
+      },
+      {
+       "distance_pct": 6.22,
+       "historical": 0.0571,
+       "historical_lo": 0.0316,
+       "historical_hi": 0.1011,
+       "market": 0.0565
+      },
+      {
+       "distance_pct": 7.03,
+       "historical": 0.0371,
+       "historical_lo": 0.0178,
+       "historical_hi": 0.0757,
+       "market": 0.0377
+      },
+      {
+       "distance_pct": 7.85,
+       "historical": 0.017,
+       "historical_lo": 0.0059,
+       "historical_hi": 0.0483,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 8.66,
+       "historical": 0.0114,
+       "historical_lo": 0.0032,
+       "historical_hi": 0.04,
+       "market": 0.0157
+      },
+      {
+       "distance_pct": 9.48,
+       "historical": 0.009,
+       "historical_lo": 0.0022,
+       "historical_hi": 0.0363,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 10.3,
+       "historical": 0.0069,
+       "historical_lo": 0.0014,
+       "historical_hi": 0.0329,
+       "market": 0.0094
+      },
+      {
+       "distance_pct": 11.11,
+       "historical": 0.0052,
+       "historical_lo": 0.0009,
+       "historical_hi": 0.0301,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 11.93,
+       "historical": 0.0035,
+       "historical_lo": 0.0004,
+       "historical_hi": 0.0272,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 12.74,
+       "historical": 0.0025,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.0255,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 13.56,
+       "historical": 0.0016,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0239,
+       "market": null
+      },
+      {
+       "distance_pct": 14.37,
+       "historical": 0.0007,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0222,
+       "market": null
+      },
+      {
+       "distance_pct": 15.19,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 16.0,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 16.82,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 17.64,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 18.45,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 19.27,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 20.08,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 20.9,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 21.71,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 22.53,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 23.34,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 24.16,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 24.97,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "FAIL",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 0.88,
+      "touch_probability": 0.485,
+      "short_strike_distance_pct": 5.2,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 3,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Nov: November carries the post-harvest recovery up-tilt. PREFER Sep mirrors the put side's harvest-pressure finding. PREFER Aug is the single most important flag in this file to read critically: August pod-fill is BIMODAL \u2014 benign weather gives the sharp good-crop selloff that dominates the sample and produces this PREFER, while drought gives a violent up-spike (the 2012 case) that is rare, catastrophic for a short call, and cannot be averaged out of a 26-year record. An earlier pass deliberately withheld a flag here for exactly that reason; the mechanical rule does not encode that judgment.",
+     "horizon_days": 37,
+     "history_windows": 1200,
+     "independent_windows": 46.1,
+     "curve": [
+      {
+       "distance_pct": 1.12,
+       "historical": 0.4161,
+       "historical_lo": 0.3467,
+       "historical_hi": 0.489,
+       "market": 0.3485
+      },
+      {
+       "distance_pct": 1.94,
+       "historical": 0.3392,
+       "historical_lo": 0.2742,
+       "historical_hi": 0.411,
+       "market": 0.2825
+      },
+      {
+       "distance_pct": 2.75,
+       "historical": 0.2665,
+       "historical_lo": 0.2074,
+       "historical_hi": 0.3354,
+       "market": 0.2323
+      },
+      {
+       "distance_pct": 3.57,
+       "historical": 0.2052,
+       "historical_lo": 0.1527,
+       "historical_hi": 0.2699,
+       "market": 0.1884
+      },
+      {
+       "distance_pct": 4.38,
+       "historical": 0.1551,
+       "historical_lo": 0.1095,
+       "historical_hi": 0.215,
+       "market": 0.1444
+      },
+      {
+       "distance_pct": 5.2,
+       "historical": 0.1234,
+       "historical_lo": 0.0831,
+       "historical_hi": 0.1793,
+       "market": 0.113
+      },
+      {
+       "distance_pct": 6.01,
+       "historical": 0.103,
+       "historical_lo": 0.0667,
+       "historical_hi": 0.156,
+       "market": 0.0879
+      },
+      {
+       "distance_pct": 6.83,
+       "historical": 0.0867,
+       "historical_lo": 0.0538,
+       "historical_hi": 0.1369,
+       "market": 0.0659
+      },
+      {
+       "distance_pct": 7.65,
+       "historical": 0.0704,
+       "historical_lo": 0.0414,
+       "historical_hi": 0.1174,
+       "market": 0.0471
+      },
+      {
+       "distance_pct": 8.46,
+       "historical": 0.0528,
+       "historical_lo": 0.0285,
+       "historical_hi": 0.0957,
+       "market": 0.0377
+      },
+      {
+       "distance_pct": 9.28,
+       "historical": 0.0341,
+       "historical_lo": 0.0159,
+       "historical_hi": 0.0717,
+       "market": 0.0314
+      },
+      {
+       "distance_pct": 10.09,
+       "historical": 0.0169,
+       "historical_lo": 0.0058,
+       "historical_hi": 0.048,
+       "market": 0.022
+      },
+      {
+       "distance_pct": 10.91,
+       "historical": 0.0111,
+       "historical_lo": 0.003,
+       "historical_hi": 0.0395,
+       "market": 0.0188
+      },
+      {
+       "distance_pct": 11.72,
+       "historical": 0.0053,
+       "historical_lo": 0.0009,
+       "historical_hi": 0.0303,
+       "market": 0.0188
+      },
+      {
+       "distance_pct": 12.54,
+       "historical": 0.0027,
+       "historical_lo": 0.0003,
+       "historical_hi": 0.0259,
+       "market": 0.0157
+      },
+      {
+       "distance_pct": 13.35,
+       "historical": 0.0018,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0243,
+       "market": 0.0094
+      },
+      {
+       "distance_pct": 14.17,
+       "historical": 0.0009,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0226,
+       "market": 0.0094
+      },
+      {
+       "distance_pct": 14.98,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0209,
+       "market": 0.0094
+      },
+      {
+       "distance_pct": 15.8,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 16.62,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 17.43,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 18.25,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 19.06,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 19.88,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 20.69,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 21.51,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 22.32,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": 0.0031
+      },
+      {
+       "distance_pct": 23.14,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": -0.0
+      },
+      {
+       "distance_pct": 23.96,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": -0.0
+      },
+      {
+       "distance_pct": 24.77,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0208,
+       "market": -0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "ZW",
+   "name": "Wheat",
+   "exchange": "CBOT",
+   "expiry_date": "2026-12-24",
+   "days_to_expiry": 37,
+   "price_percentile": 0.558,
+   "price_level": "MID",
+   "history_start": "2023-07-17",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "FAIL",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.67,
+      "touch_probability": 0.559,
+      "short_strike_distance_pct": 6.5,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 4,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "Wheat is grown and harvested somewhere on earth in every month, which structurally dampens calendar seasonality relative to corn and soybeans, and Black Sea geopolitical risk is a non-calendar overlay rather than a seasonal effect \u2014 so ZW carries fewer and weaker flags than the other grains. AVOID Jul: peak Northern-Hemisphere harvest pressure, with the SRW and HRW harvests and the Black Sea export surge arriving together; the textbook seasonal-low window and the strongest down-tail in ZW. July also clears the bidirectional-risk reading \u2014 the call side independently derives AVOID \u2014 meaning elevated dispersion on both tails. PREFER Oct: the post-harvest recovery.",
+     "horizon_days": 37,
+     "history_windows": 784,
+     "independent_windows": 30.1,
+     "curve": [
+      {
+       "distance_pct": 1.56,
+       "historical": 0.4697,
+       "historical_lo": 0.3824,
+       "historical_hi": 0.5589,
+       "market": 0.4835
+      },
+      {
+       "distance_pct": 2.38,
+       "historical": 0.4037,
+       "historical_lo": 0.3199,
+       "historical_hi": 0.4935,
+       "market": 0.4395
+      },
+      {
+       "distance_pct": 3.2,
+       "historical": 0.3478,
+       "historical_lo": 0.2682,
+       "historical_hi": 0.4368,
+       "market": 0.3893
+      },
+      {
+       "distance_pct": 4.02,
+       "historical": 0.2832,
+       "historical_lo": 0.21,
+       "historical_hi": 0.3699,
+       "market": 0.3453
+      },
+      {
+       "distance_pct": 4.84,
+       "historical": 0.2319,
+       "historical_lo": 0.1652,
+       "historical_hi": 0.3154,
+       "market": 0.3014
+      },
+      {
+       "distance_pct": 5.66,
+       "historical": 0.1756,
+       "historical_lo": 0.1177,
+       "historical_hi": 0.2538,
+       "market": 0.2511
+      },
+      {
+       "distance_pct": 6.48,
+       "historical": 0.1349,
+       "historical_lo": 0.0849,
+       "historical_hi": 0.2078,
+       "market": 0.2072
+      },
+      {
+       "distance_pct": 7.3,
+       "historical": 0.1061,
+       "historical_lo": 0.0626,
+       "historical_hi": 0.1743,
+       "market": 0.1758
+      },
+      {
+       "distance_pct": 8.12,
+       "historical": 0.0795,
+       "historical_lo": 0.0431,
+       "historical_hi": 0.1423,
+       "market": 0.1444
+      },
+      {
+       "distance_pct": 8.94,
+       "historical": 0.0654,
+       "historical_lo": 0.0332,
+       "historical_hi": 0.1248,
+       "market": 0.113
+      },
+      {
+       "distance_pct": 9.76,
+       "historical": 0.0513,
+       "historical_lo": 0.0239,
+       "historical_hi": 0.1068,
+       "market": 0.0879
+      },
+      {
+       "distance_pct": 10.58,
+       "historical": 0.0379,
+       "historical_lo": 0.0156,
+       "historical_hi": 0.0891,
+       "market": 0.0753
+      },
+      {
+       "distance_pct": 11.4,
+       "historical": 0.0248,
+       "historical_lo": 0.0084,
+       "historical_hi": 0.0709,
+       "market": 0.0628
+      },
+      {
+       "distance_pct": 12.22,
+       "historical": 0.0143,
+       "historical_lo": 0.0036,
+       "historical_hi": 0.0553,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 13.04,
+       "historical": 0.0104,
+       "historical_lo": 0.0021,
+       "historical_hi": 0.0493,
+       "market": 0.044
+      },
+      {
+       "distance_pct": 13.86,
+       "historical": 0.0066,
+       "historical_lo": 0.001,
+       "historical_hi": 0.043,
+       "market": 0.0377
+      },
+      {
+       "distance_pct": 14.68,
+       "historical": 0.0028,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.0364,
+       "market": 0.0314
+      },
+      {
+       "distance_pct": 15.5,
+       "historical": 0.0011,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0334,
+       "market": 0.0188
+      },
+      {
+       "distance_pct": 16.32,
+       "historical": 0.0009,
+       "historical_lo": 0.0,
+       "historical_hi": 0.033,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 17.15,
+       "historical": 0.0007,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0326,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 17.97,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0322,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 18.79,
+       "historical": 0.0003,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0318,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 19.61,
+       "historical": 0.0001,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0314,
+       "market": 0.0063
+      },
+      {
+       "distance_pct": 20.43,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": null
+      },
+      {
+       "distance_pct": 21.25,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": null
+      },
+      {
+       "distance_pct": 22.07,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 22.89,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 23.71,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 24.53,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.48,
+      "touch_probability": 0.428,
+      "short_strike_distance_pct": 8.3,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 4,
+      "sample_account_contracts_after_verdict": 2
+     },
+     "seasonal_note": "AVOID Jul-Aug: July's harvest window carries mildly elevated upside tails alongside its downside pressure (and clears the bidirectional-risk reading \u2014 both sides independently derive AVOID), and August keeps Black Sea disruption and spring-wheat harvest weather live. Two PREFER months contradict the physical calendar and should be treated as statistical only: April is classically ZW's highest-volatility month for upside scares (peak crop-condition sensitivity, winterkill assessment, Plains drought), and February is winterkill season, whose spikes are upside spikes.",
+     "horizon_days": 37,
+     "history_windows": 784,
+     "independent_windows": 30.1,
+     "curve": [
+      {
+       "distance_pct": 1.72,
+       "historical": 0.341,
+       "historical_lo": 0.262,
+       "historical_hi": 0.4299,
+       "market": 0.3453
+      },
+      {
+       "distance_pct": 2.54,
+       "historical": 0.3143,
+       "historical_lo": 0.2379,
+       "historical_hi": 0.4024,
+       "market": 0.3265
+      },
+      {
+       "distance_pct": 3.36,
+       "historical": 0.2781,
+       "historical_lo": 0.2055,
+       "historical_hi": 0.3645,
+       "market": 0.2951
+      },
+      {
+       "distance_pct": 4.18,
+       "historical": 0.2433,
+       "historical_lo": 0.1751,
+       "historical_hi": 0.3276,
+       "market": 0.2574
+      },
+      {
+       "distance_pct": 5.0,
+       "historical": 0.2078,
+       "historical_lo": 0.1446,
+       "historical_hi": 0.2892,
+       "market": 0.2323
+      },
+      {
+       "distance_pct": 5.82,
+       "historical": 0.1869,
+       "historical_lo": 0.1271,
+       "historical_hi": 0.2663,
+       "market": 0.2072
+      },
+      {
+       "distance_pct": 6.64,
+       "historical": 0.1643,
+       "historical_lo": 0.1085,
+       "historical_hi": 0.2411,
+       "market": 0.1884
+      },
+      {
+       "distance_pct": 7.47,
+       "historical": 0.1413,
+       "historical_lo": 0.0899,
+       "historical_hi": 0.2151,
+       "market": 0.1758
+      },
+      {
+       "distance_pct": 8.29,
+       "historical": 0.1206,
+       "historical_lo": 0.0737,
+       "historical_hi": 0.1913,
+       "market": 0.157
+      },
+      {
+       "distance_pct": 9.11,
+       "historical": 0.1044,
+       "historical_lo": 0.0613,
+       "historical_hi": 0.1722,
+       "market": 0.1381
+      },
+      {
+       "distance_pct": 9.93,
+       "historical": 0.0882,
+       "historical_lo": 0.0493,
+       "historical_hi": 0.1528,
+       "market": 0.1193
+      },
+      {
+       "distance_pct": 10.75,
+       "historical": 0.071,
+       "historical_lo": 0.0371,
+       "historical_hi": 0.1318,
+       "market": 0.1067
+      },
+      {
+       "distance_pct": 11.57,
+       "historical": 0.0538,
+       "historical_lo": 0.0255,
+       "historical_hi": 0.1099,
+       "market": 0.1005
+      },
+      {
+       "distance_pct": 12.39,
+       "historical": 0.0402,
+       "historical_lo": 0.017,
+       "historical_hi": 0.0921,
+       "market": 0.0879
+      },
+      {
+       "distance_pct": 13.21,
+       "historical": 0.0308,
+       "historical_lo": 0.0116,
+       "historical_hi": 0.0793,
+       "market": 0.0753
+      },
+      {
+       "distance_pct": 14.03,
+       "historical": 0.0214,
+       "historical_lo": 0.0067,
+       "historical_hi": 0.0659,
+       "market": 0.0691
+      },
+      {
+       "distance_pct": 14.85,
+       "historical": 0.0119,
+       "historical_lo": 0.0027,
+       "historical_hi": 0.0517,
+       "market": 0.0628
+      },
+      {
+       "distance_pct": 15.67,
+       "historical": 0.0088,
+       "historical_lo": 0.0016,
+       "historical_hi": 0.0468,
+       "market": 0.0565
+      },
+      {
+       "distance_pct": 16.49,
+       "historical": 0.0072,
+       "historical_lo": 0.0011,
+       "historical_hi": 0.044,
+       "market": 0.0502
+      },
+      {
+       "distance_pct": 17.31,
+       "historical": 0.0055,
+       "historical_lo": 0.0007,
+       "historical_hi": 0.0412,
+       "market": 0.044
+      },
+      {
+       "distance_pct": 18.13,
+       "historical": 0.0038,
+       "historical_lo": 0.0004,
+       "historical_hi": 0.0383,
+       "market": 0.0377
+      },
+      {
+       "distance_pct": 18.95,
+       "historical": 0.0021,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0353,
+       "market": 0.0314
+      },
+      {
+       "distance_pct": 19.77,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0322,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 20.59,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 21.41,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 22.23,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 23.05,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 23.87,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0188
+      },
+      {
+       "distance_pct": 24.69,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0312,
+       "market": 0.0188
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "GC",
+   "name": "Gold",
+   "exchange": "COMEX",
+   "expiry_date": "2026-12-28",
+   "days_to_expiry": 41,
+   "price_percentile": 0.944,
+   "price_level": "HIGH",
+   "history_start": "2019-12-31",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "WARN",
+      "pricing_edge": "PASS",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 2.83,
+      "touch_probability": 0.514,
+      "short_strike_distance_pct": 3.7,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": "Gold is overwhelmingly macro-driven rather than seasonal, so most months are genuinely unflagged rather than under-evidenced. AVOID Jul: the heart of the summer doldrums, where the weakest physical demand of the year meets mid-year macro repricing episodes that have repeatedly landed here and added downside specifically. PREFER Jan: turn-of-year investment allocation plus Chinese pre-Spring-Festival jeweller restocking, gold's historically strongest month. PREFER Feb rests on statistics without a supporting physical mechanism: the CNY buying pulse front-runs into January so February's in-sample strength clusters around specific macro episodes (2016, 2020, 2024, 2025). Sep-Dec are unflagged but carry real pre-Diwali, festival, wedding-season and Q4 central-bank physical demand.",
+     "horizon_days": 41,
+     "history_windows": 1634,
+     "independent_windows": 56.3,
+     "curve": [
+      {
+       "distance_pct": 1.14,
+       "historical": 0.3062,
+       "historical_lo": 0.2494,
+       "historical_hi": 0.3696,
+       "market": 0.4422
+      },
+      {
+       "distance_pct": 1.4,
+       "historical": 0.2858,
+       "historical_lo": 0.2305,
+       "historical_hi": 0.3484,
+       "market": 0.4297
+      },
+      {
+       "distance_pct": 1.66,
+       "historical": 0.2662,
+       "historical_lo": 0.2124,
+       "historical_hi": 0.3278,
+       "market": 0.4121
+      },
+      {
+       "distance_pct": 1.91,
+       "historical": 0.247,
+       "historical_lo": 0.195,
+       "historical_hi": 0.3076,
+       "market": 0.3995
+      },
+      {
+       "distance_pct": 2.17,
+       "historical": 0.2268,
+       "historical_lo": 0.1767,
+       "historical_hi": 0.2862,
+       "market": 0.3844
+      },
+      {
+       "distance_pct": 2.43,
+       "historical": 0.2061,
+       "historical_lo": 0.1582,
+       "historical_hi": 0.264,
+       "market": 0.3694
+      },
+      {
+       "distance_pct": 2.68,
+       "historical": 0.1872,
+       "historical_lo": 0.1414,
+       "historical_hi": 0.2435,
+       "market": 0.3568
+      },
+      {
+       "distance_pct": 2.94,
+       "historical": 0.169,
+       "historical_lo": 0.1255,
+       "historical_hi": 0.2237,
+       "market": 0.3442
+      },
+      {
+       "distance_pct": 3.2,
+       "historical": 0.1548,
+       "historical_lo": 0.1132,
+       "historical_hi": 0.2081,
+       "market": 0.3317
+      },
+      {
+       "distance_pct": 3.45,
+       "historical": 0.142,
+       "historical_lo": 0.1022,
+       "historical_hi": 0.1939,
+       "market": 0.3191
+      },
+      {
+       "distance_pct": 3.71,
+       "historical": 0.1291,
+       "historical_lo": 0.0913,
+       "historical_hi": 0.1795,
+       "market": 0.3065
+      },
+      {
+       "distance_pct": 3.96,
+       "historical": 0.1162,
+       "historical_lo": 0.0805,
+       "historical_hi": 0.165,
+       "market": 0.2965
+      },
+      {
+       "distance_pct": 4.22,
+       "historical": 0.1077,
+       "historical_lo": 0.0734,
+       "historical_hi": 0.1552,
+       "market": 0.2814
+      },
+      {
+       "distance_pct": 4.48,
+       "historical": 0.0998,
+       "historical_lo": 0.067,
+       "historical_hi": 0.1462,
+       "market": 0.2689
+      },
+      {
+       "distance_pct": 4.73,
+       "historical": 0.092,
+       "historical_lo": 0.0606,
+       "historical_hi": 0.1372,
+       "market": 0.2613
+      },
+      {
+       "distance_pct": 4.99,
+       "historical": 0.0841,
+       "historical_lo": 0.0544,
+       "historical_hi": 0.128,
+       "market": 0.2488
+      },
+      {
+       "distance_pct": 5.25,
+       "historical": 0.078,
+       "historical_lo": 0.0495,
+       "historical_hi": 0.1207,
+       "market": 0.2387
+      },
+      {
+       "distance_pct": 5.5,
+       "historical": 0.0718,
+       "historical_lo": 0.0447,
+       "historical_hi": 0.1135,
+       "market": 0.2312
+      },
+      {
+       "distance_pct": 5.76,
+       "historical": 0.0657,
+       "historical_lo": 0.04,
+       "historical_hi": 0.1062,
+       "market": 0.2186
+      },
+      {
+       "distance_pct": 6.02,
+       "historical": 0.0597,
+       "historical_lo": 0.0354,
+       "historical_hi": 0.0989,
+       "market": 0.206
+      },
+      {
+       "distance_pct": 6.27,
+       "historical": 0.0553,
+       "historical_lo": 0.0321,
+       "historical_hi": 0.0935,
+       "market": 0.1985
+      },
+      {
+       "distance_pct": 6.53,
+       "historical": 0.0509,
+       "historical_lo": 0.0289,
+       "historical_hi": 0.0881,
+       "market": 0.1885
+      },
+      {
+       "distance_pct": 6.79,
+       "historical": 0.0465,
+       "historical_lo": 0.0257,
+       "historical_hi": 0.0827,
+       "market": 0.1784
+      },
+      {
+       "distance_pct": 7.04,
+       "historical": 0.0421,
+       "historical_lo": 0.0226,
+       "historical_hi": 0.0772,
+       "market": 0.1709
+      },
+      {
+       "distance_pct": 7.3,
+       "historical": 0.0377,
+       "historical_lo": 0.0196,
+       "historical_hi": 0.0716,
+       "market": 0.1633
+      },
+      {
+       "distance_pct": 7.55,
+       "historical": 0.0333,
+       "historical_lo": 0.0166,
+       "historical_hi": 0.0659,
+       "market": 0.1558
+      },
+      {
+       "distance_pct": 7.81,
+       "historical": 0.0289,
+       "historical_lo": 0.0137,
+       "historical_hi": 0.0602,
+       "market": 0.1482
+      },
+      {
+       "distance_pct": 8.07,
+       "historical": 0.0254,
+       "historical_lo": 0.0114,
+       "historical_hi": 0.0554,
+       "market": 0.1407
+      },
+      {
+       "distance_pct": 8.32,
+       "historical": 0.024,
+       "historical_lo": 0.0106,
+       "historical_hi": 0.0536,
+       "market": 0.1332
+      },
+      {
+       "distance_pct": 8.58,
+       "historical": 0.0227,
+       "historical_lo": 0.0098,
+       "historical_hi": 0.0518,
+       "market": 0.1281
+      },
+      {
+       "distance_pct": 8.84,
+       "historical": 0.0214,
+       "historical_lo": 0.009,
+       "historical_hi": 0.05,
+       "market": 0.1206
+      },
+      {
+       "distance_pct": 9.09,
+       "historical": 0.02,
+       "historical_lo": 0.0082,
+       "historical_hi": 0.0481,
+       "market": 0.1156
+      },
+      {
+       "distance_pct": 9.35,
+       "historical": 0.0187,
+       "historical_lo": 0.0074,
+       "historical_hi": 0.0463,
+       "market": 0.108
+      },
+      {
+       "distance_pct": 9.61,
+       "historical": 0.0173,
+       "historical_lo": 0.0067,
+       "historical_hi": 0.0444,
+       "market": 0.1005
+      },
+      {
+       "distance_pct": 9.86,
+       "historical": 0.016,
+       "historical_lo": 0.0059,
+       "historical_hi": 0.0425,
+       "market": 0.098
+      },
+      {
+       "distance_pct": 10.12,
+       "historical": 0.0146,
+       "historical_lo": 0.0052,
+       "historical_hi": 0.0405,
+       "market": 0.1055
+      },
+      {
+       "distance_pct": 10.38,
+       "historical": 0.0131,
+       "historical_lo": 0.0044,
+       "historical_hi": 0.0383,
+       "market": 0.0879
+      },
+      {
+       "distance_pct": 10.63,
+       "historical": 0.0116,
+       "historical_lo": 0.0037,
+       "historical_hi": 0.0361,
+       "market": 0.0704
+      },
+      {
+       "distance_pct": 10.89,
+       "historical": 0.0101,
+       "historical_lo": 0.003,
+       "historical_hi": 0.0339,
+       "market": 0.0804
+      },
+      {
+       "distance_pct": 11.14,
+       "historical": 0.0086,
+       "historical_lo": 0.0023,
+       "historical_hi": 0.0316,
+       "market": 0.0754
+      },
+      {
+       "distance_pct": 11.4,
+       "historical": 0.0072,
+       "historical_lo": 0.0017,
+       "historical_hi": 0.0293,
+       "market": 0.0704
+      },
+      {
+       "distance_pct": 11.66,
+       "historical": 0.0057,
+       "historical_lo": 0.0012,
+       "historical_hi": 0.0269,
+       "market": 0.0653
+      },
+      {
+       "distance_pct": 11.91,
+       "historical": 0.0042,
+       "historical_lo": 0.0007,
+       "historical_hi": 0.0245,
+       "market": 0.0603
+      },
+      {
+       "distance_pct": 12.17,
+       "historical": 0.0035,
+       "historical_lo": 0.0005,
+       "historical_hi": 0.0233,
+       "market": 0.0603
+      },
+      {
+       "distance_pct": 12.43,
+       "historical": 0.0032,
+       "historical_lo": 0.0005,
+       "historical_hi": 0.0229,
+       "market": 0.0578
+      },
+      {
+       "distance_pct": 12.68,
+       "historical": 0.003,
+       "historical_lo": 0.0004,
+       "historical_hi": 0.0224,
+       "market": 0.0528
+      },
+      {
+       "distance_pct": 12.94,
+       "historical": 0.0027,
+       "historical_lo": 0.0003,
+       "historical_hi": 0.022,
+       "market": 0.0503
+      },
+      {
+       "distance_pct": 13.2,
+       "historical": 0.0025,
+       "historical_lo": 0.0003,
+       "historical_hi": 0.0215,
+       "market": 0.0477
+      },
+      {
+       "distance_pct": 13.45,
+       "historical": 0.0022,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.021,
+       "market": 0.0452
+      },
+      {
+       "distance_pct": 13.71,
+       "historical": 0.0019,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.0206,
+       "market": 0.0452
+      },
+      {
+       "distance_pct": 13.97,
+       "historical": 0.0017,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0201,
+       "market": 0.0427
+      },
+      {
+       "distance_pct": 14.22,
+       "historical": 0.0014,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0196,
+       "market": 0.0377
+      },
+      {
+       "distance_pct": 14.48,
+       "historical": 0.0011,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0191,
+       "market": 0.0352
+      },
+      {
+       "distance_pct": 14.73,
+       "historical": 0.0009,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0186,
+       "market": 0.0327
+      },
+      {
+       "distance_pct": 14.99,
+       "historical": 0.0006,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0181,
+       "market": 0.0327
+      },
+      {
+       "distance_pct": 15.25,
+       "historical": 0.0006,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0181,
+       "market": 0.0327
+      },
+      {
+       "distance_pct": 15.5,
+       "historical": 0.0006,
+       "historical_lo": 0.0,
+       "historical_hi": 0.018,
+       "market": 0.0276
+      },
+      {
+       "distance_pct": 15.76,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.018,
+       "market": 0.0276
+      },
+      {
+       "distance_pct": 16.02,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0179,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 16.27,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0178,
+       "market": 0.0226
+      },
+      {
+       "distance_pct": 16.53,
+       "historical": 0.0004,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0178,
+       "market": 0.0251
+      },
+      {
+       "distance_pct": 16.79,
+       "historical": 0.0004,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0177,
+       "market": 0.0226
+      },
+      {
+       "distance_pct": 17.04,
+       "historical": 0.0004,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0177,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 17.3,
+       "historical": 0.0003,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0176,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 17.56,
+       "historical": 0.0003,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0175,
+       "market": 0.0176
+      },
+      {
+       "distance_pct": 17.81,
+       "historical": 0.0003,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0175,
+       "market": 0.0176
+      },
+      {
+       "distance_pct": 18.07,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0174,
+       "market": 0.0176
+      },
+      {
+       "distance_pct": 18.32,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0173,
+       "market": 0.0151
+      },
+      {
+       "distance_pct": 18.58,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0173,
+       "market": 0.0151
+      },
+      {
+       "distance_pct": 18.84,
+       "historical": 0.0001,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0172,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 19.09,
+       "historical": 0.0001,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0172,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 19.35,
+       "historical": 0.0001,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0171,
+       "market": 0.0151
+      },
+      {
+       "distance_pct": 19.61,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.017,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 19.86,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.017,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 20.12,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 20.38,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0126
+      },
+      {
+       "distance_pct": 20.63,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 20.89,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 21.15,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 21.4,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 21.66,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 21.92,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 22.17,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 22.43,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 22.68,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 22.94,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 23.2,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 23.45,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.0075
+      },
+      {
+       "distance_pct": 23.71,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 23.97,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 24.22,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 24.48,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 24.74,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      },
+      {
+       "distance_pct": 24.99,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0169,
+       "market": 0.005
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.28,
+      "touch_probability": 0.483,
+      "short_strike_distance_pct": 7.8,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": "AVOID Jan and Feb. January is confirmed both statistically and fundamentally \u2014 pre-CNY jeweller restocking is a real physical demand ramp. PREFER Jun-Jul: the same summer doldrums that hurt put sellers suppress upside risk for call sellers. October is unflagged but is India's peak gold-buying month (Dhanteras/Diwali, wedding season opening) and historically one of gold's most volatile \u2014 the clearest calendar demand pull of the year, and the unflagged month most worth manual attention here.",
+     "horizon_days": 41,
+     "history_windows": 1634,
+     "independent_windows": 56.3,
+     "curve": [
+      {
+       "distance_pct": 1.29,
+       "historical": 0.4875,
+       "historical_lo": 0.4226,
+       "historical_hi": 0.5528,
+       "market": 0.4272
+      },
+      {
+       "distance_pct": 1.68,
+       "historical": 0.461,
+       "historical_lo": 0.3968,
+       "historical_hi": 0.5266,
+       "market": 0.4037
+      },
+      {
+       "distance_pct": 2.06,
+       "historical": 0.4389,
+       "historical_lo": 0.3753,
+       "historical_hi": 0.5046,
+       "market": 0.3819
+      },
+      {
+       "distance_pct": 2.45,
+       "historical": 0.4168,
+       "historical_lo": 0.354,
+       "historical_hi": 0.4824,
+       "market": 0.3618
+      },
+      {
+       "distance_pct": 2.83,
+       "historical": 0.3926,
+       "historical_lo": 0.3309,
+       "historical_hi": 0.4581,
+       "market": 0.34
+      },
+      {
+       "distance_pct": 3.22,
+       "historical": 0.3689,
+       "historical_lo": 0.3083,
+       "historical_hi": 0.434,
+       "market": 0.3216
+      },
+      {
+       "distance_pct": 3.6,
+       "historical": 0.3459,
+       "historical_lo": 0.2865,
+       "historical_hi": 0.4105,
+       "market": 0.3049
+      },
+      {
+       "distance_pct": 3.98,
+       "historical": 0.3228,
+       "historical_lo": 0.2649,
+       "historical_hi": 0.3868,
+       "market": 0.2848
+      },
+      {
+       "distance_pct": 4.37,
+       "historical": 0.3027,
+       "historical_lo": 0.2461,
+       "historical_hi": 0.3659,
+       "market": 0.2663
+      },
+      {
+       "distance_pct": 4.75,
+       "historical": 0.2827,
+       "historical_lo": 0.2276,
+       "historical_hi": 0.3451,
+       "market": 0.2513
+      },
+      {
+       "distance_pct": 5.14,
+       "historical": 0.2609,
+       "historical_lo": 0.2076,
+       "historical_hi": 0.3222,
+       "market": 0.2362
+      },
+      {
+       "distance_pct": 5.52,
+       "historical": 0.2359,
+       "historical_lo": 0.1849,
+       "historical_hi": 0.2959,
+       "market": 0.201
+      },
+      {
+       "distance_pct": 5.91,
+       "historical": 0.211,
+       "historical_lo": 0.1625,
+       "historical_hi": 0.2692,
+       "market": 0.1876
+      },
+      {
+       "distance_pct": 6.29,
+       "historical": 0.1917,
+       "historical_lo": 0.1455,
+       "historical_hi": 0.2485,
+       "market": 0.2094
+      },
+      {
+       "distance_pct": 6.68,
+       "historical": 0.1743,
+       "historical_lo": 0.1302,
+       "historical_hi": 0.2296,
+       "market": 0.1792
+      },
+      {
+       "distance_pct": 7.06,
+       "historical": 0.1569,
+       "historical_lo": 0.115,
+       "historical_hi": 0.2104,
+       "market": 0.1508
+      },
+      {
+       "distance_pct": 7.45,
+       "historical": 0.1395,
+       "historical_lo": 0.1001,
+       "historical_hi": 0.1911,
+       "market": 0.1675
+      },
+      {
+       "distance_pct": 7.83,
+       "historical": 0.1221,
+       "historical_lo": 0.0854,
+       "historical_hi": 0.1716,
+       "market": 0.1575
+      },
+      {
+       "distance_pct": 8.22,
+       "historical": 0.1085,
+       "historical_lo": 0.0741,
+       "historical_hi": 0.1562,
+       "market": 0.134
+      },
+      {
+       "distance_pct": 8.6,
+       "historical": 0.0979,
+       "historical_lo": 0.0654,
+       "historical_hi": 0.144,
+       "market": 0.1223
+      },
+      {
+       "distance_pct": 8.99,
+       "historical": 0.0873,
+       "historical_lo": 0.0569,
+       "historical_hi": 0.1317,
+       "market": 0.1139
+      },
+      {
+       "distance_pct": 9.37,
+       "historical": 0.0767,
+       "historical_lo": 0.0485,
+       "historical_hi": 0.1193,
+       "market": 0.1055
+      },
+      {
+       "distance_pct": 9.75,
+       "historical": 0.0661,
+       "historical_lo": 0.0403,
+       "historical_hi": 0.1066,
+       "market": 0.0972
+      },
+      {
+       "distance_pct": 10.14,
+       "historical": 0.058,
+       "historical_lo": 0.0342,
+       "historical_hi": 0.0968,
+       "market": 0.0905
+      },
+      {
+       "distance_pct": 10.52,
+       "historical": 0.0542,
+       "historical_lo": 0.0313,
+       "historical_hi": 0.0922,
+       "market": 0.0838
+      },
+      {
+       "distance_pct": 10.91,
+       "historical": 0.0505,
+       "historical_lo": 0.0286,
+       "historical_hi": 0.0876,
+       "market": 0.0771
+      },
+      {
+       "distance_pct": 11.29,
+       "historical": 0.0467,
+       "historical_lo": 0.0259,
+       "historical_hi": 0.0829,
+       "market": 0.0704
+      },
+      {
+       "distance_pct": 11.68,
+       "historical": 0.0429,
+       "historical_lo": 0.0232,
+       "historical_hi": 0.0782,
+       "market": 0.0653
+      },
+      {
+       "distance_pct": 12.06,
+       "historical": 0.0392,
+       "historical_lo": 0.0206,
+       "historical_hi": 0.0735,
+       "market": 0.062
+      },
+      {
+       "distance_pct": 12.45,
+       "historical": 0.0358,
+       "historical_lo": 0.0182,
+       "historical_hi": 0.0691,
+       "market": 0.057
+      },
+      {
+       "distance_pct": 12.83,
+       "historical": 0.0323,
+       "historical_lo": 0.0159,
+       "historical_hi": 0.0646,
+       "market": 0.0519
+      },
+      {
+       "distance_pct": 13.22,
+       "historical": 0.0289,
+       "historical_lo": 0.0136,
+       "historical_hi": 0.0601,
+       "market": 0.0486
+      },
+      {
+       "distance_pct": 13.6,
+       "historical": 0.0254,
+       "historical_lo": 0.0114,
+       "historical_hi": 0.0555,
+       "market": 0.0452
+      },
+      {
+       "distance_pct": 13.99,
+       "historical": 0.022,
+       "historical_lo": 0.0093,
+       "historical_hi": 0.0508,
+       "market": 0.0402
+      },
+      {
+       "distance_pct": 14.37,
+       "historical": 0.0185,
+       "historical_lo": 0.0073,
+       "historical_hi": 0.046,
+       "market": 0.0369
+      },
+      {
+       "distance_pct": 14.76,
+       "historical": 0.015,
+       "historical_lo": 0.0054,
+       "historical_hi": 0.0411,
+       "market": 0.0352
+      },
+      {
+       "distance_pct": 15.14,
+       "historical": 0.0125,
+       "historical_lo": 0.0041,
+       "historical_hi": 0.0375,
+       "market": 0.0335
+      },
+      {
+       "distance_pct": 15.52,
+       "historical": 0.0116,
+       "historical_lo": 0.0037,
+       "historical_hi": 0.0361,
+       "market": 0.0302
+      },
+      {
+       "distance_pct": 15.91,
+       "historical": 0.0107,
+       "historical_lo": 0.0033,
+       "historical_hi": 0.0348,
+       "market": 0.0285
+      },
+      {
+       "distance_pct": 16.29,
+       "historical": 0.0098,
+       "historical_lo": 0.0028,
+       "historical_hi": 0.0335,
+       "market": 0.0268
+      },
+      {
+       "distance_pct": 16.68,
+       "historical": 0.0089,
+       "historical_lo": 0.0025,
+       "historical_hi": 0.0321,
+       "market": 0.0235
+      },
+      {
+       "distance_pct": 17.06,
+       "historical": 0.0081,
+       "historical_lo": 0.0021,
+       "historical_hi": 0.0307,
+       "market": 0.0235
+      },
+      {
+       "distance_pct": 17.45,
+       "historical": 0.0072,
+       "historical_lo": 0.0017,
+       "historical_hi": 0.0293,
+       "market": 0.0218
+      },
+      {
+       "distance_pct": 17.83,
+       "historical": 0.0063,
+       "historical_lo": 0.0014,
+       "historical_hi": 0.0279,
+       "market": 0.0184
+      },
+      {
+       "distance_pct": 18.22,
+       "historical": 0.0054,
+       "historical_lo": 0.0011,
+       "historical_hi": 0.0264,
+       "market": 0.0184
+      },
+      {
+       "distance_pct": 18.6,
+       "historical": 0.0045,
+       "historical_lo": 0.0008,
+       "historical_hi": 0.025,
+       "market": 0.0184
+      },
+      {
+       "distance_pct": 18.99,
+       "historical": 0.0036,
+       "historical_lo": 0.0005,
+       "historical_hi": 0.0235,
+       "market": 0.0151
+      },
+      {
+       "distance_pct": 19.37,
+       "historical": 0.0027,
+       "historical_lo": 0.0003,
+       "historical_hi": 0.0219,
+       "market": 0.0134
+      },
+      {
+       "distance_pct": 19.76,
+       "historical": 0.0018,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.0203,
+       "market": 0.0134
+      },
+      {
+       "distance_pct": 20.14,
+       "historical": 0.0012,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0192,
+       "market": 0.0134
+      },
+      {
+       "distance_pct": 20.53,
+       "historical": 0.0011,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.019,
+       "market": 0.0117
+      },
+      {
+       "distance_pct": 20.91,
+       "historical": 0.001,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0189,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 21.29,
+       "historical": 0.0009,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0187,
+       "market": 0.0117
+      },
+      {
+       "distance_pct": 21.68,
+       "historical": 0.0008,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0185,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 22.06,
+       "historical": 0.0007,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0183,
+       "market": 0.0084
+      },
+      {
+       "distance_pct": 22.45,
+       "historical": 0.0006,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0182,
+       "market": 0.0101
+      },
+      {
+       "distance_pct": 22.83,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.018,
+       "market": 0.0084
+      },
+      {
+       "distance_pct": 23.22,
+       "historical": 0.0004,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0178,
+       "market": 0.0067
+      },
+      {
+       "distance_pct": 23.6,
+       "historical": 0.0003,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0176,
+       "market": 0.0067
+      },
+      {
+       "distance_pct": 23.99,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0174,
+       "market": 0.0067
+      },
+      {
+       "distance_pct": 24.37,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0173,
+       "market": 0.0067
+      },
+      {
+       "distance_pct": 24.76,
+       "historical": 0.0001,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0171,
+       "market": 0.0067
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "SB",
+   "name": "Sugar",
+   "exchange": "NYBOT",
+   "expiry_date": "2026-12-15",
+   "days_to_expiry": 28,
+   "price_percentile": 0.614,
+   "price_level": "MID",
+   "history_start": "2022-11-02",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.48,
+      "touch_probability": 0.407,
+      "short_strike_distance_pct": 6.7,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 7,
+      "sample_account_contracts_after_verdict": 3
+     },
+     "seasonal_note": "AVOID Mar-May: windows running from mid-January to May cross the approach to and opening of the Center-South Brazil crush (UNICA dates the season from April); the candidate driver is new-crop harvest pressure, not the fortnightly UNICA prints, the first of which is published only after an April-expiring option has expired. PREFER Jul, Oct and Nov: the down-tail is suppressed at peak crush and again late in the year; no cited physical driver is identified for July or November, and October's windows (late August to October) end in the seasonal gap between Brazil's crush taper and India's and Thailand's ramp-up.",
+     "horizon_days": 28,
+     "history_windows": 965,
+     "independent_windows": 50.8,
+     "curve": [
+      {
+       "distance_pct": 1.21,
+       "historical": 0.3947,
+       "historical_lo": 0.3289,
+       "historical_hi": 0.4645,
+       "market": 0.4616
+      },
+      {
+       "distance_pct": 2.58,
+       "historical": 0.301,
+       "historical_lo": 0.2411,
+       "historical_hi": 0.3685,
+       "market": 0.3813
+      },
+      {
+       "distance_pct": 3.95,
+       "historical": 0.2083,
+       "historical_lo": 0.1573,
+       "historical_hi": 0.2705,
+       "market": 0.281
+      },
+      {
+       "distance_pct": 5.32,
+       "historical": 0.1489,
+       "historical_lo": 0.1058,
+       "historical_hi": 0.2055,
+       "market": 0.2107
+      },
+      {
+       "distance_pct": 6.7,
+       "historical": 0.1034,
+       "historical_lo": 0.0682,
+       "historical_hi": 0.154,
+       "market": 0.1505
+      },
+      {
+       "distance_pct": 8.07,
+       "historical": 0.0632,
+       "historical_lo": 0.0368,
+       "historical_hi": 0.1063,
+       "market": 0.1003
+      },
+      {
+       "distance_pct": 9.44,
+       "historical": 0.0411,
+       "historical_lo": 0.021,
+       "historical_hi": 0.0789,
+       "market": 0.0602
+      },
+      {
+       "distance_pct": 10.81,
+       "historical": 0.025,
+       "historical_lo": 0.0106,
+       "historical_hi": 0.0576,
+       "market": 0.0401
+      },
+      {
+       "distance_pct": 12.18,
+       "historical": 0.0137,
+       "historical_lo": 0.0044,
+       "historical_hi": 0.0417,
+       "market": null
+      },
+      {
+       "distance_pct": 13.56,
+       "historical": 0.0075,
+       "historical_lo": 0.0017,
+       "historical_hi": 0.0323,
+       "market": null
+      },
+      {
+       "distance_pct": 14.93,
+       "historical": 0.0014,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0218,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 16.3,
+       "historical": 0.0008,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0207,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 17.67,
+       "historical": 0.0005,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0202,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 19.05,
+       "historical": 0.0002,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0196,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 20.42,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0192,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 21.79,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0192,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 23.16,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0192,
+       "market": 0.0
+      },
+      {
+       "distance_pct": 24.53,
+       "historical": 0.0,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0192,
+       "market": 0.0
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "APPROVED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "PASS",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.41,
+      "touch_probability": 0.368,
+      "short_strike_distance_pct": 7.0,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 7,
+      "sample_account_contracts_after_verdict": 7
+     },
+     "seasonal_note": "AVOID Jul and Oct: October windows (late August to October) carry the largest up-tail in the SB file, end in the gap between Brazil's crush taper and Asia's ramp-up, and contain the October futures' end-of-September expiry; July windows run into peak Center-South crush, where a crop or logistics disruption is the candidate driver. PREFER Mar, Apr and Dec: Mar/Apr are the up-tail counterpart of the put side's Mar-May down-tail, and December windows sit inside India's and Thailand's crush.",
+     "horizon_days": 28,
+     "history_windows": 965,
+     "independent_windows": 50.8,
+     "curve": [
+      {
+       "distance_pct": 1.54,
+       "historical": 0.3764,
+       "historical_lo": 0.3116,
+       "historical_hi": 0.446,
+       "market": 0.3813
+      },
+      {
+       "distance_pct": 2.91,
+       "historical": 0.2771,
+       "historical_lo": 0.2192,
+       "historical_hi": 0.3436,
+       "market": 0.301
+      },
+      {
+       "distance_pct": 4.28,
+       "historical": 0.1998,
+       "historical_lo": 0.1498,
+       "historical_hi": 0.2613,
+       "market": 0.2408
+      },
+      {
+       "distance_pct": 5.65,
+       "historical": 0.1465,
+       "historical_lo": 0.1038,
+       "historical_hi": 0.2028,
+       "market": 0.1907
+      },
+      {
+       "distance_pct": 7.03,
+       "historical": 0.1129,
+       "historical_lo": 0.0758,
+       "historical_hi": 0.1648,
+       "market": 0.1505
+      },
+      {
+       "distance_pct": 8.4,
+       "historical": 0.084,
+       "historical_lo": 0.0527,
+       "historical_hi": 0.1313,
+       "market": 0.1204
+      },
+      {
+       "distance_pct": 9.77,
+       "historical": 0.0627,
+       "historical_lo": 0.0364,
+       "historical_hi": 0.1057,
+       "market": 0.0803
+      },
+      {
+       "distance_pct": 11.14,
+       "historical": 0.0455,
+       "historical_lo": 0.024,
+       "historical_hi": 0.0844,
+       "market": 0.0602
+      },
+      {
+       "distance_pct": 12.51,
+       "historical": 0.0317,
+       "historical_lo": 0.0148,
+       "historical_hi": 0.0666,
+       "market": 0.0602
+      },
+      {
+       "distance_pct": 13.89,
+       "historical": 0.0222,
+       "historical_lo": 0.009,
+       "historical_hi": 0.0538,
+       "market": 0.0401
+      },
+      {
+       "distance_pct": 15.26,
+       "historical": 0.014,
+       "historical_lo": 0.0046,
+       "historical_hi": 0.0422,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 16.63,
+       "historical": 0.0115,
+       "historical_lo": 0.0034,
+       "historical_hi": 0.0384,
+       "market": 0.0201
+      },
+      {
+       "distance_pct": 18.0,
+       "historical": 0.0089,
+       "historical_lo": 0.0023,
+       "historical_hi": 0.0344,
+       "market": 0.01
+      },
+      {
+       "distance_pct": 19.37,
+       "historical": 0.0063,
+       "historical_lo": 0.0013,
+       "historical_hi": 0.0304,
+       "market": 0.01
+      },
+      {
+       "distance_pct": 20.75,
+       "historical": 0.0046,
+       "historical_lo": 0.0007,
+       "historical_hi": 0.0274,
+       "market": 0.01
+      },
+      {
+       "distance_pct": 22.12,
+       "historical": 0.0034,
+       "historical_lo": 0.0005,
+       "historical_hi": 0.0255,
+       "market": null
+      },
+      {
+       "distance_pct": 23.49,
+       "historical": 0.0023,
+       "historical_lo": 0.0002,
+       "historical_hi": 0.0235,
+       "market": null
+      },
+      {
+       "distance_pct": 24.86,
+       "historical": 0.0012,
+       "historical_lo": 0.0001,
+       "historical_hi": 0.0214,
+       "market": -0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "KC",
+   "name": "Coffee",
+   "exchange": "NYBOT",
+   "expiry_date": "2027-01-08",
+   "days_to_expiry": 52,
+   "price_percentile": 0.905,
+   "price_level": "HIGH",
+   "history_start": "2023-01-04",
+   "history_end": "2026-10-06",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "WARN",
+      "pricing_edge": "PASS",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 2.23,
+      "touch_probability": 0.549,
+      "short_strike_distance_pct": 8.5,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "PREFER",
+      "sample_account_contracts": 2,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": "AVOID Mar, Jun and Jul: June and July windows (mid-April to July) run through Brazil's main arabica harvest, and harvest-time supply pressure is the candidate driver; March windows sit late in the Central America/Mexico and Vietnam harvests, a weaker and less specific explanation. July is also the peak of Brazil's frost window, but frost is an up-move risk and belongs to the call side. PREFER Jan, May and Sep: no single physical driver is identified for the suppressed down-tail; September's windows (late July to September) close as Brazil's harvest ends.",
+     "horizon_days": 52,
+     "history_windows": 907,
+     "independent_windows": 25.2,
+     "curve": [
+      {
+       "distance_pct": 1.36,
+       "historical": 0.3749,
+       "historical_lo": 0.2862,
+       "historical_hi": 0.4728,
+       "market": 0.4881
+      },
+      {
+       "distance_pct": 2.26,
+       "historical": 0.342,
+       "historical_lo": 0.2564,
+       "historical_hi": 0.4394,
+       "market": 0.472
+      },
+      {
+       "distance_pct": 3.16,
+       "historical": 0.312,
+       "historical_lo": 0.2295,
+       "historical_hi": 0.4084,
+       "market": 0.4418
+      },
+      {
+       "distance_pct": 4.05,
+       "historical": 0.2804,
+       "historical_lo": 0.2017,
+       "historical_hi": 0.3754,
+       "market": 0.4016
+      },
+      {
+       "distance_pct": 4.95,
+       "historical": 0.2498,
+       "historical_lo": 0.1752,
+       "historical_hi": 0.3429,
+       "market": 0.3824
+      },
+      {
+       "distance_pct": 5.85,
+       "historical": 0.2173,
+       "historical_lo": 0.1477,
+       "historical_hi": 0.3078,
+       "market": 0.3543
+      },
+      {
+       "distance_pct": 6.74,
+       "historical": 0.1867,
+       "historical_lo": 0.1224,
+       "historical_hi": 0.2742,
+       "market": 0.3281
+      },
+      {
+       "distance_pct": 7.64,
+       "historical": 0.1565,
+       "historical_lo": 0.0982,
+       "historical_hi": 0.2403,
+       "market": 0.307
+      },
+      {
+       "distance_pct": 8.54,
+       "historical": 0.1335,
+       "historical_lo": 0.0802,
+       "historical_hi": 0.2139,
+       "market": 0.2778
+      },
+      {
+       "distance_pct": 9.43,
+       "historical": 0.1152,
+       "historical_lo": 0.0664,
+       "historical_hi": 0.1925,
+       "market": 0.2496
+      },
+      {
+       "distance_pct": 10.33,
+       "historical": 0.0995,
+       "historical_lo": 0.0548,
+       "historical_hi": 0.1738,
+       "market": 0.2275
+      },
+      {
+       "distance_pct": 11.23,
+       "historical": 0.0881,
+       "historical_lo": 0.0467,
+       "historical_hi": 0.16,
+       "market": 0.1983
+      },
+      {
+       "distance_pct": 12.12,
+       "historical": 0.077,
+       "historical_lo": 0.039,
+       "historical_hi": 0.1463,
+       "market": 0.1791
+      },
+      {
+       "distance_pct": 13.02,
+       "historical": 0.0674,
+       "historical_lo": 0.0326,
+       "historical_hi": 0.1343,
+       "market": 0.159
+      },
+      {
+       "distance_pct": 13.92,
+       "historical": 0.0579,
+       "historical_lo": 0.0264,
+       "historical_hi": 0.122,
+       "market": 0.1308
+      },
+      {
+       "distance_pct": 14.81,
+       "historical": 0.0483,
+       "historical_lo": 0.0205,
+       "historical_hi": 0.1095,
+       "market": 0.1178
+      },
+      {
+       "distance_pct": 15.71,
+       "historical": 0.0422,
+       "historical_lo": 0.0169,
+       "historical_hi": 0.1014,
+       "market": 0.1016
+      },
+      {
+       "distance_pct": 16.61,
+       "historical": 0.0371,
+       "historical_lo": 0.014,
+       "historical_hi": 0.0944,
+       "market": 0.0866
+      },
+      {
+       "distance_pct": 17.5,
+       "historical": 0.032,
+       "historical_lo": 0.0113,
+       "historical_hi": 0.0873,
+       "market": 0.0711
+      },
+      {
+       "distance_pct": 19.3,
+       "historical": 0.0217,
+       "historical_lo": 0.0062,
+       "historical_hi": 0.0725,
+       "market": 0.0574
+      },
+      {
+       "distance_pct": 21.09,
+       "historical": 0.0138,
+       "historical_lo": 0.003,
+       "historical_hi": 0.0606,
+       "market": 0.0438
+      },
+      {
+       "distance_pct": 22.88,
+       "historical": 0.0075,
+       "historical_lo": 0.0011,
+       "historical_hi": 0.0504,
+       "market": 0.0327
+      },
+      {
+       "distance_pct": 24.68,
+       "historical": 0.0011,
+       "historical_lo": 0.0,
+       "historical_hi": 0.0392,
+       "market": 0.0205
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "DISQUALIFIED",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "FAIL",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 0.67,
+      "touch_probability": 0.457,
+      "short_strike_distance_pct": 19.3,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 2,
+      "sample_account_contracts_after_verdict": 0
+     },
+     "seasonal_note": "AVOID Dec: December windows (mid-October to December) overlap Brazil's flowering and fruit-set period, which sets the next crop's size; no separate December-specific driver is identified. PREFER Apr and May: windows from mid-February to May fall after Brazil's flowering outcome is known and before its frost season opens. July is unflagged but is the peak of Brazil's frost-risk window (2021): a rare, severe up-move that a monthly tail frequency does not weight by size.",
+     "horizon_days": 52,
+     "history_windows": 907,
+     "independent_windows": 25.2,
+     "curve": [
+      {
+       "distance_pct": 1.33,
+       "historical": 0.5265,
+       "historical_lo": 0.4295,
+       "historical_hi": 0.6216,
+       "market": 0.4197
+      },
+      {
+       "distance_pct": 2.22,
+       "historical": 0.4884,
+       "historical_lo": 0.3926,
+       "historical_hi": 0.585,
+       "market": 0.4056
+      },
+      {
+       "distance_pct": 3.12,
+       "historical": 0.4632,
+       "historical_lo": 0.3686,
+       "historical_hi": 0.5606,
+       "market": 0.3623
+      },
+      {
+       "distance_pct": 4.02,
+       "historical": 0.4316,
+       "historical_lo": 0.3387,
+       "historical_hi": 0.5295,
+       "market": 0.3462
+      },
+      {
+       "distance_pct": 4.91,
+       "historical": 0.3989,
+       "historical_lo": 0.3084,
+       "historical_hi": 0.497,
+       "market": 0.3321
+      },
+      {
+       "distance_pct": 5.81,
+       "historical": 0.3645,
+       "historical_lo": 0.2768,
+       "historical_hi": 0.4623,
+       "market": 0.2999
+      },
+      {
+       "distance_pct": 6.71,
+       "historical": 0.3373,
+       "historical_lo": 0.2522,
+       "historical_hi": 0.4346,
+       "market": 0.2798
+      },
+      {
+       "distance_pct": 7.6,
+       "historical": 0.3121,
+       "historical_lo": 0.2296,
+       "historical_hi": 0.4085,
+       "market": 0.2526
+      },
+      {
+       "distance_pct": 8.5,
+       "historical": 0.2875,
+       "historical_lo": 0.2079,
+       "historical_hi": 0.3828,
+       "market": 0.2426
+      },
+      {
+       "distance_pct": 9.4,
+       "historical": 0.2632,
+       "historical_lo": 0.1868,
+       "historical_hi": 0.3572,
+       "market": 0.2295
+      },
+      {
+       "distance_pct": 10.29,
+       "historical": 0.2408,
+       "historical_lo": 0.1676,
+       "historical_hi": 0.3333,
+       "market": 0.2063
+      },
+      {
+       "distance_pct": 11.19,
+       "historical": 0.222,
+       "historical_lo": 0.1517,
+       "historical_hi": 0.313,
+       "market": 0.1942
+      },
+      {
+       "distance_pct": 12.09,
+       "historical": 0.2037,
+       "historical_lo": 0.1364,
+       "historical_hi": 0.2929,
+       "market": 0.1771
+      },
+      {
+       "distance_pct": 12.98,
+       "historical": 0.1895,
+       "historical_lo": 0.1247,
+       "historical_hi": 0.2773,
+       "market": 0.164
+      },
+      {
+       "distance_pct": 13.88,
+       "historical": 0.1753,
+       "historical_lo": 0.1132,
+       "historical_hi": 0.2615,
+       "market": 0.153
+      },
+      {
+       "distance_pct": 14.78,
+       "historical": 0.1612,
+       "historical_lo": 0.1019,
+       "historical_hi": 0.2456,
+       "market": 0.1278
+      },
+      {
+       "distance_pct": 15.67,
+       "historical": 0.1522,
+       "historical_lo": 0.0947,
+       "historical_hi": 0.2354,
+       "market": 0.1178
+      },
+      {
+       "distance_pct": 16.57,
+       "historical": 0.1448,
+       "historical_lo": 0.089,
+       "historical_hi": 0.227,
+       "market": 0.1147
+      },
+      {
+       "distance_pct": 17.47,
+       "historical": 0.1375,
+       "historical_lo": 0.0833,
+       "historical_hi": 0.2186,
+       "market": 0.1047
+      },
+      {
+       "distance_pct": 18.36,
+       "historical": 0.1302,
+       "historical_lo": 0.0777,
+       "historical_hi": 0.2101,
+       "market": 0.0896
+      },
+      {
+       "distance_pct": 19.26,
+       "historical": 0.1229,
+       "historical_lo": 0.0722,
+       "historical_hi": 0.2016,
+       "market": 0.0805
+      },
+      {
+       "distance_pct": 20.16,
+       "historical": 0.1151,
+       "historical_lo": 0.0663,
+       "historical_hi": 0.1924,
+       "market": 0.0765
+      },
+      {
+       "distance_pct": 21.05,
+       "historical": 0.1048,
+       "historical_lo": 0.0587,
+       "historical_hi": 0.1801,
+       "market": 0.0664
+      },
+      {
+       "distance_pct": 21.95,
+       "historical": 0.0945,
+       "historical_lo": 0.0513,
+       "historical_hi": 0.1678,
+       "market": 0.0564
+      },
+      {
+       "distance_pct": 23.74,
+       "historical": 0.0739,
+       "historical_lo": 0.0369,
+       "historical_hi": 0.1425,
+       "market": 0.0498
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "SI",
+   "name": "Silver",
+   "exchange": "COMEX",
+   "expiry_date": "2026-12-28",
+   "days_to_expiry": 41,
+   "price_percentile": 0.943,
+   "price_level": "HIGH",
+   "history_start": "2019-12-31",
+   "history_end": "2026-10-22",
+   "sides": {
+    "put": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "WARN",
+      "pricing_edge": "PASS",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 2.02,
+      "touch_probability": 0.504,
+      "short_strike_distance_pct": 8.9,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": null,
+     "horizon_days": 41,
+     "history_windows": 1645,
+     "independent_windows": 56.7,
+     "curve": [
+      {
+       "distance_pct": 1.12,
+       "historical": 0.4019,
+       "historical_lo": 0.3402,
+       "historical_hi": 0.4668,
+       "market": 0.4684
+      },
+      {
+       "distance_pct": 1.64,
+       "historical": 0.3832,
+       "historical_lo": 0.3223,
+       "historical_hi": 0.4479,
+       "market": 0.4533
+      },
+      {
+       "distance_pct": 2.16,
+       "historical": 0.3666,
+       "historical_lo": 0.3066,
+       "historical_hi": 0.4311,
+       "market": 0.4352
+      },
+      {
+       "distance_pct": 2.69,
+       "historical": 0.3453,
+       "historical_lo": 0.2864,
+       "historical_hi": 0.4093,
+       "market": 0.4161
+      },
+      {
+       "distance_pct": 3.21,
+       "historical": 0.3252,
+       "historical_lo": 0.2675,
+       "historical_hi": 0.3886,
+       "market": 0.402
+      },
+      {
+       "distance_pct": 3.73,
+       "historical": 0.3081,
+       "historical_lo": 0.2516,
+       "historical_hi": 0.371,
+       "market": 0.389
+      },
+      {
+       "distance_pct": 4.25,
+       "historical": 0.2895,
+       "historical_lo": 0.2344,
+       "historical_hi": 0.3517,
+       "market": 0.3769
+      },
+      {
+       "distance_pct": 4.77,
+       "historical": 0.2693,
+       "historical_lo": 0.2157,
+       "historical_hi": 0.3305,
+       "market": 0.3548
+      },
+      {
+       "distance_pct": 5.29,
+       "historical": 0.2478,
+       "historical_lo": 0.1961,
+       "historical_hi": 0.3079,
+       "market": 0.3397
+      },
+      {
+       "distance_pct": 5.81,
+       "historical": 0.2253,
+       "historical_lo": 0.1758,
+       "historical_hi": 0.284,
+       "market": 0.3256
+      },
+      {
+       "distance_pct": 6.33,
+       "historical": 0.2055,
+       "historical_lo": 0.158,
+       "historical_hi": 0.2628,
+       "market": 0.3086
+      },
+      {
+       "distance_pct": 6.85,
+       "historical": 0.1871,
+       "historical_lo": 0.1417,
+       "historical_hi": 0.2429,
+       "market": 0.2955
+      },
+      {
+       "distance_pct": 7.37,
+       "historical": 0.1688,
+       "historical_lo": 0.1256,
+       "historical_hi": 0.2229,
+       "market": 0.2834
+      },
+      {
+       "distance_pct": 7.89,
+       "historical": 0.1504,
+       "historical_lo": 0.1097,
+       "historical_hi": 0.2027,
+       "market": 0.2673
+      },
+      {
+       "distance_pct": 8.41,
+       "historical": 0.1385,
+       "historical_lo": 0.0996,
+       "historical_hi": 0.1896,
+       "market": 0.2553
+      },
+      {
+       "distance_pct": 8.93,
+       "historical": 0.1284,
+       "historical_lo": 0.091,
+       "historical_hi": 0.1782,
+       "market": 0.2412
+      },
+      {
+       "distance_pct": 9.45,
+       "historical": 0.1183,
+       "historical_lo": 0.0825,
+       "historical_hi": 0.1668,
+       "market": 0.2261
+      },
+      {
+       "distance_pct": 9.97,
+       "historical": 0.1082,
+       "historical_lo": 0.0741,
+       "historical_hi": 0.1553,
+       "market": 0.2191
+      },
+      {
+       "distance_pct": 10.49,
+       "historical": 0.1013,
+       "historical_lo": 0.0685,
+       "historical_hi": 0.1475,
+       "market": 0.2101
+      },
+      {
+       "distance_pct": 11.01,
+       "historical": 0.0947,
+       "historical_lo": 0.063,
+       "historical_hi": 0.1398,
+       "market": 0.195
+      },
+      {
+       "distance_pct": 11.53,
+       "historical": 0.088,
+       "historical_lo": 0.0577,
+       "historical_hi": 0.1321,
+       "market": 0.1839
+      },
+      {
+       "distance_pct": 12.05,
+       "historical": 0.0813,
+       "historical_lo": 0.0523,
+       "historical_hi": 0.1242,
+       "market": 0.1749
+      },
+      {
+       "distance_pct": 12.57,
+       "historical": 0.0737,
+       "historical_lo": 0.0463,
+       "historical_hi": 0.1153,
+       "market": 0.1658
+      },
+      {
+       "distance_pct": 13.09,
+       "historical": 0.0661,
+       "historical_lo": 0.0405,
+       "historical_hi": 0.1062,
+       "market": 0.1568
+      },
+      {
+       "distance_pct": 13.61,
+       "historical": 0.0585,
+       "historical_lo": 0.0347,
+       "historical_hi": 0.0971,
+       "market": 0.1498
+      },
+      {
+       "distance_pct": 14.13,
+       "historical": 0.0509,
+       "historical_lo": 0.0291,
+       "historical_hi": 0.0878,
+       "market": 0.1407
+      },
+      {
+       "distance_pct": 14.65,
+       "historical": 0.0433,
+       "historical_lo": 0.0236,
+       "historical_hi": 0.0783,
+       "market": 0.1317
+      },
+      {
+       "distance_pct": 15.17,
+       "historical": 0.0376,
+       "historical_lo": 0.0196,
+       "historical_hi": 0.0711,
+       "market": 0.1246
+      },
+      {
+       "distance_pct": 15.7,
+       "historical": 0.0357,
+       "historical_lo": 0.0183,
+       "historical_hi": 0.0686,
+       "market": 0.1176
+      },
+      {
+       "distance_pct": 16.22,
+       "historical": 0.0337,
+       "historical_lo": 0.0169,
+       "historical_hi": 0.0661,
+       "market": 0.1116
+      },
+      {
+       "distance_pct": 16.74,
+       "historical": 0.0318,
+       "historical_lo": 0.0156,
+       "historical_hi": 0.0635,
+       "market": 0.1035
+      },
+      {
+       "distance_pct": 17.26,
+       "historical": 0.0298,
+       "historical_lo": 0.0143,
+       "historical_hi": 0.0609,
+       "market": 0.1005
+      },
+      {
+       "distance_pct": 17.78,
+       "historical": 0.0278,
+       "historical_lo": 0.0131,
+       "historical_hi": 0.0583,
+       "market": 0.0935
+      },
+      {
+       "distance_pct": 18.3,
+       "historical": 0.0259,
+       "historical_lo": 0.0118,
+       "historical_hi": 0.0557,
+       "market": 0.0895
+      },
+      {
+       "distance_pct": 18.82,
+       "historical": 0.0239,
+       "historical_lo": 0.0106,
+       "historical_hi": 0.0531,
+       "market": 0.0844
+      },
+      {
+       "distance_pct": 19.34,
+       "historical": 0.0219,
+       "historical_lo": 0.0094,
+       "historical_hi": 0.0504,
+       "market": 0.0754
+      },
+      {
+       "distance_pct": 19.86,
+       "historical": 0.02,
+       "historical_lo": 0.0082,
+       "historical_hi": 0.0477,
+       "market": 0.0734
+      },
+      {
+       "distance_pct": 20.38,
+       "historical": 0.0184,
+       "historical_lo": 0.0073,
+       "historical_hi": 0.0455,
+       "market": 0.0714
+      },
+      {
+       "distance_pct": 20.9,
+       "historical": 0.0169,
+       "historical_lo": 0.0065,
+       "historical_hi": 0.0435,
+       "market": 0.0653
+      },
+      {
+       "distance_pct": 21.42,
+       "historical": 0.0155,
+       "historical_lo": 0.0057,
+       "historical_hi": 0.0414,
+       "market": 0.0603
+      },
+      {
+       "distance_pct": 21.94,
+       "historical": 0.014,
+       "historical_lo": 0.0049,
+       "historical_hi": 0.0393,
+       "market": 0.0623
+      },
+      {
+       "distance_pct": 22.46,
+       "historical": 0.0126,
+       "historical_lo": 0.0042,
+       "historical_hi": 0.0372,
+       "market": 0.0593
+      },
+      {
+       "distance_pct": 22.98,
+       "historical": 0.0111,
+       "historical_lo": 0.0035,
+       "historical_hi": 0.0351,
+       "market": 0.0523
+      },
+      {
+       "distance_pct": 23.5,
+       "historical": 0.0097,
+       "historical_lo": 0.0028,
+       "historical_hi": 0.0329,
+       "market": 0.0503
+      },
+      {
+       "distance_pct": 24.02,
+       "historical": 0.0082,
+       "historical_lo": 0.0022,
+       "historical_hi": 0.0306,
+       "market": 0.0482
+      },
+      {
+       "distance_pct": 24.54,
+       "historical": 0.0068,
+       "historical_lo": 0.0016,
+       "historical_hi": 0.0284,
+       "market": 0.0432
+      }
+     ]
+    },
+    "call": {
+     "priced": true,
+     "verdict": "CONDITIONAL",
+     "gates": {
+      "valuation": "PASS",
+      "pricing_edge": "WARN",
+      "season": "PASS",
+      "cushion": "WARN",
+      "capacity": "PASS"
+     },
+     "metrics": {
+      "coverage_ratio": 1.12,
+      "touch_probability": 0.523,
+      "short_strike_distance_pct": 14.0,
+      "tail_probability_target": [
+       0.1,
+       0.15
+      ],
+      "seasonal_flag": "NEUTRAL",
+      "sample_account_contracts": 1,
+      "sample_account_contracts_after_verdict": 1
+     },
+     "seasonal_note": null,
+     "horizon_days": 41,
+     "history_windows": 1645,
+     "independent_windows": 56.7,
+     "curve": [
+      {
+       "distance_pct": 1.48,
+       "historical": 0.498,
+       "historical_lo": 0.4335,
+       "historical_hi": 0.5626,
+       "market": 0.4513
+      },
+      {
+       "distance_pct": 2.0,
+       "historical": 0.4748,
+       "historical_lo": 0.4108,
+       "historical_hi": 0.5397,
+       "market": 0.4312
+      },
+      {
+       "distance_pct": 2.52,
+       "historical": 0.4583,
+       "historical_lo": 0.3946,
+       "historical_hi": 0.5233,
+       "market": 0.4081
+      },
+      {
+       "distance_pct": 3.04,
+       "historical": 0.4388,
+       "historical_lo": 0.3758,
+       "historical_hi": 0.5039,
+       "market": 0.399
+      },
+      {
+       "distance_pct": 3.56,
+       "historical": 0.4214,
+       "historical_lo": 0.359,
+       "historical_hi": 0.4865,
+       "market": 0.387
+      },
+      {
+       "distance_pct": 4.08,
+       "historical": 0.4042,
+       "historical_lo": 0.3424,
+       "historical_hi": 0.4692,
+       "market": 0.3689
+      },
+      {
+       "distance_pct": 4.6,
+       "historical": 0.3881,
+       "historical_lo": 0.327,
+       "historical_hi": 0.4529,
+       "market": 0.3467
+      },
+      {
+       "distance_pct": 5.12,
+       "historical": 0.3721,
+       "historical_lo": 0.3118,
+       "historical_hi": 0.4367,
+       "market": 0.3297
+      },
+      {
+       "distance_pct": 5.64,
+       "historical": 0.3566,
+       "historical_lo": 0.2971,
+       "historical_hi": 0.4209,
+       "market": 0.3246
+      },
+      {
+       "distance_pct": 6.16,
+       "historical": 0.34,
+       "historical_lo": 0.2814,
+       "historical_hi": 0.4038,
+       "market": 0.3065
+      },
+      {
+       "distance_pct": 6.68,
+       "historical": 0.3208,
+       "historical_lo": 0.2635,
+       "historical_hi": 0.3841,
+       "market": 0.2915
+      },
+      {
+       "distance_pct": 7.2,
+       "historical": 0.3017,
+       "historical_lo": 0.2456,
+       "historical_hi": 0.3643,
+       "market": 0.2814
+      },
+      {
+       "distance_pct": 7.72,
+       "historical": 0.2825,
+       "historical_lo": 0.2279,
+       "historical_hi": 0.3444,
+       "market": 0.2623
+      },
+      {
+       "distance_pct": 8.24,
+       "historical": 0.2641,
+       "historical_lo": 0.2109,
+       "historical_hi": 0.325,
+       "market": 0.2483
+      },
+      {
+       "distance_pct": 8.76,
+       "historical": 0.2463,
+       "historical_lo": 0.1948,
+       "historical_hi": 0.3064,
+       "market": 0.2332
+      },
+      {
+       "distance_pct": 9.28,
+       "historical": 0.2286,
+       "historical_lo": 0.1788,
+       "historical_hi": 0.2876,
+       "market": 0.2221
+      },
+      {
+       "distance_pct": 9.8,
+       "historical": 0.2109,
+       "historical_lo": 0.1628,
+       "historical_hi": 0.2686,
+       "market": 0.2161
+      },
+      {
+       "distance_pct": 10.32,
+       "historical": 0.1972,
+       "historical_lo": 0.1507,
+       "historical_hi": 0.2539,
+       "market": 0.204
+      },
+      {
+       "distance_pct": 10.85,
+       "historical": 0.186,
+       "historical_lo": 0.1407,
+       "historical_hi": 0.2418,
+       "market": 0.1869
+      },
+      {
+       "distance_pct": 11.37,
+       "historical": 0.1748,
+       "historical_lo": 0.1309,
+       "historical_hi": 0.2295,
+       "market": 0.1829
+      },
+      {
+       "distance_pct": 11.89,
+       "historical": 0.1636,
+       "historical_lo": 0.1211,
+       "historical_hi": 0.2172,
+       "market": 0.1759
+      },
+      {
+       "distance_pct": 12.41,
+       "historical": 0.1534,
+       "historical_lo": 0.1123,
+       "historical_hi": 0.2061,
+       "market": 0.1588
+      },
+      {
+       "distance_pct": 12.93,
+       "historical": 0.1436,
+       "historical_lo": 0.1039,
+       "historical_hi": 0.1952,
+       "market": 0.1498
+      },
+      {
+       "distance_pct": 13.45,
+       "historical": 0.1338,
+       "historical_lo": 0.0956,
+       "historical_hi": 0.1843,
+       "market": 0.1447
+      },
+      {
+       "distance_pct": 13.97,
+       "historical": 0.124,
+       "historical_lo": 0.0873,
+       "historical_hi": 0.1733,
+       "market": 0.1377
+      },
+      {
+       "distance_pct": 14.49,
+       "historical": 0.1142,
+       "historical_lo": 0.0791,
+       "historical_hi": 0.1622,
+       "market": 0.1276
+      },
+      {
+       "distance_pct": 15.01,
+       "historical": 0.1045,
+       "historical_lo": 0.071,
+       "historical_hi": 0.1511,
+       "market": 0.1196
+      },
+      {
+       "distance_pct": 15.53,
+       "historical": 0.1004,
+       "historical_lo": 0.0677,
+       "historical_hi": 0.1464,
+       "market": 0.1136
+      },
+      {
+       "distance_pct": 16.05,
+       "historical": 0.0963,
+       "historical_lo": 0.0643,
+       "historical_hi": 0.1417,
+       "market": 0.1065
+      },
+      {
+       "distance_pct": 16.57,
+       "historical": 0.0922,
+       "historical_lo": 0.061,
+       "historical_hi": 0.1369,
+       "market": 0.1035
+      },
+      {
+       "distance_pct": 17.09,
+       "historical": 0.088,
+       "historical_lo": 0.0577,
+       "historical_hi": 0.1321,
+       "market": 0.0975
+      },
+      {
+       "distance_pct": 17.61,
+       "historical": 0.0839,
+       "historical_lo": 0.0544,
+       "historical_hi": 0.1273,
+       "market": 0.0905
+      },
+      {
+       "distance_pct": 18.13,
+       "historical": 0.0798,
+       "historical_lo": 0.0511,
+       "historical_hi": 0.1225,
+       "market": 0.0874
+      },
+      {
+       "distance_pct": 18.65,
+       "historical": 0.0757,
+       "historical_lo": 0.0479,
+       "historical_hi": 0.1177,
+       "market": 0.0804
+      },
+      {
+       "distance_pct": 19.17,
+       "historical": 0.0716,
+       "historical_lo": 0.0447,
+       "historical_hi": 0.1128,
+       "market": 0.073
+      },
+      {
+       "distance_pct": 20.21,
+       "historical": 0.064,
+       "historical_lo": 0.0389,
+       "historical_hi": 0.1037,
+       "market": 0.071
+      },
+      {
+       "distance_pct": 20.73,
+       "historical": 0.0616,
+       "historical_lo": 0.037,
+       "historical_hi": 0.1008,
+       "market": 0.0643
+      },
+      {
+       "distance_pct": 21.25,
+       "historical": 0.0591,
+       "historical_lo": 0.0351,
+       "historical_hi": 0.0978,
+       "market": 0.0593
+      },
+      {
+       "distance_pct": 21.77,
+       "historical": 0.0566,
+       "historical_lo": 0.0333,
+       "historical_hi": 0.0948,
+       "market": 0.0563
+      },
+      {
+       "distance_pct": 22.29,
+       "historical": 0.0542,
+       "historical_lo": 0.0314,
+       "historical_hi": 0.0918,
+       "market": 0.0543
+      },
+      {
+       "distance_pct": 22.81,
+       "historical": 0.0517,
+       "historical_lo": 0.0296,
+       "historical_hi": 0.0887,
+       "market": 0.0523
+      },
+      {
+       "distance_pct": 23.33,
+       "historical": 0.0492,
+       "historical_lo": 0.0278,
+       "historical_hi": 0.0857,
+       "market": 0.0472
+      },
+      {
+       "distance_pct": 23.86,
+       "historical": 0.0468,
+       "historical_lo": 0.026,
+       "historical_hi": 0.0826,
+       "market": 0.0442
+      },
+      {
+       "distance_pct": 24.38,
+       "historical": 0.0443,
+       "historical_lo": 0.0243,
+       "historical_hi": 0.0795,
+       "market": 0.0422
+      },
+      {
+       "distance_pct": 24.9,
+       "historical": 0.0418,
+       "historical_lo": 0.0225,
+       "historical_hi": 0.0764,
+       "market": 0.0412
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
