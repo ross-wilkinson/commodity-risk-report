@@ -13,8 +13,8 @@ export const VERDICT = {
 };
 
 export const SIDES = {
-  put: { short: 'If the price falls', long: 'Put spread: loses money if the price falls', dir: 'below' },
-  call: { short: 'If the price rises', long: 'Call spread: loses money if the price rises', dir: 'above' },
+  put: { short: 'Puts', long: 'Short put credit spread, below today’s price', dir: 'below' },
+  call: { short: 'Calls', long: 'Short call credit spread, above today’s price', dir: 'above' },
 };
 
 export const GATES = [
