@@ -1,11 +1,11 @@
 import {
   GATES, SIDES, STATUS, VERDICT, chartPoints, formatDate, gateRows, pct, summarize, verdictSentence,
-} from './report-model.js';
+} from './report-model.js?v=20261208c';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-const report = await (await fetch('report.json')).json();
+const report = await (await fetch('report.json', { cache: 'no-cache' })).json();
 const date = formatDate(report.snapshot_date);
 const balance = report.sample_account.balance_usd;
 const state = { symbol: report.commodities[0].symbol, side: 'put' };
