@@ -10,3 +10,7 @@ big has happened in past prices. **Not investment advice.**
 
 It is a clean rebuild of the method only. It holds no brokerage connection, no account data
 and no trade history. The account balance is typed in by the user and never leaves the page.
+
+Publishing rule (agreed 2026-12-08): only the derived tables in `web/tables.json` are published,
+with their build date. Raw Yahoo prices stay local and out of git. Contract sizes were checked
+against the CME and ICE specifications on the same date.

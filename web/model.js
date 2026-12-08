@@ -2,7 +2,8 @@
 
 /**
  * Contract size: US dollars per one point of the quoted price.
- * PROVISIONAL: check each against the CME/ICE contract specs before publishing.
+ * Checked 2026-12-08 against the exchange specs: CL 1,000 bbl, NG 10,000 MMBtu, GC 100 oz (CME);
+ * ZC/ZS/ZW 5,000 bu quoted in cents (CBOT); SB 112,000 lb and KC 37,500 lb quoted in cents (ICE).
  */
 export const CONTRACTS = {
   CL: { name: 'Crude oil (WTI)', unit: '$/barrel', dollarsPerPoint: 1000 },
