@@ -35,13 +35,13 @@
     <section class="panel" aria-labelledby="board-heading">
       <h2 id="board-heading">Every trade the engine checked</h2>
       <p class="note">
-        Each commodity has two possible trades. One loses money if the price falls; the other loses if it rises.
-        Select a result to see why.
+        Each commodity has two possible trades: a put credit spread and a call credit spread. Select a result to
+        see why.
       </p>
       <div class="board-wrap">
         <table class="board" id="board">
           <thead>
-            <tr><th scope="col">Commodity</th><th scope="col">If the price falls</th><th scope="col">If the price rises</th></tr>
+            <tr><th scope="col">Commodity</th><th scope="col">Puts</th><th scope="col">Calls</th></tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -87,19 +87,19 @@
     <section class="panel prose" aria-labelledby="checks-heading">
       <h2 id="checks-heading">How the checks work</h2>
       <p>
-        Every trade here sells an option spread. The seller collects money up front. They keep it if the price
-        stays on the right side of a chosen level, called the strike. The engine picks that strike, then runs five checks.
+        Every trade here is a short credit spread: puts below today’s price or calls above it. The engine picks
+        the short strike, then runs five checks.
       </p>
       <dl class="rules">
         <dt>1. Price level</dt>
-        <dd>Where today’s price sits in its 20-year range. A trade that loses if prices fall gets a caution at the
-          65th percentile or higher. A trade that loses if prices rise gets a caution at the 35th or lower.</dd>
+        <dd>Where today’s price sits in its 20-year range. Puts get a caution at the 65th percentile or higher.
+          Calls get a caution at the 35th or lower, and fail at the 25th or lower.</dd>
         <dt>2. Pricing edge</dt>
         <dd>What the option pays, divided by the average loss in past windows of the same length. Below 1.0 times
           fails. Below 1.5 times, or an edge under $200 a contract, is a caution.</dd>
         <dt>3. Season</dt>
         <dd>Each commodity and month carries a flag: avoid, neutral or prefer. Avoid fails. Neutral grain and soft
-          trades get a caution during harvest or delivery season.</dd>
+          puts get a caution during harvest or delivery season.</dd>
         <dt>4. Cushion</dt>
         <dd>How often the price got halfway to the strike at some point before expiry. That kind of move raises
           margin and can force an early exit. 40% or more is a caution; 55% or more fails. A strike under 6% away is

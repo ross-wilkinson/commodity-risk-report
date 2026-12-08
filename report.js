@@ -34,7 +34,7 @@ $('board').querySelector('tbody').innerHTML = report.commodities.map((c) => `
   <tr>
     <th scope="row">${esc(c.name)}</th>
     ${['put', 'call'].map((s) => `<td><button type="button" class="board-btn" data-symbol="${c.symbol}" data-side="${s}"
-      aria-label="${esc(c.name)}, ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}">${chip(c.sides[s].verdict)}</button></td>`).join('')}
+      aria-label="${esc(c.name)} ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}">${chip(c.sides[s].verdict)}</button></td>`).join('')}
   </tr>`).join('');
 
 $('board').addEventListener('click', (e) => {
@@ -199,7 +199,7 @@ function render() {
   radios($('commodity-picker'), report.commodities.map((k) => [k.symbol, k.name]), state.symbol, (v) => select(v, state.side));
   radios($('side-picker'), [['put', SIDES.put.short], ['call', SIDES.call.short]], state.side, (v) => select(state.symbol, v));
 
-  $('detail-heading').innerHTML = `${esc(c.name)}: ${esc(SIDES[state.side].short.toLowerCase())} ${chip(side.verdict)}`;
+  $('detail-heading').innerHTML = `${esc(c.name)} ${esc(SIDES[state.side].short.toLowerCase())} ${chip(side.verdict)}`;
   $('detail-sub').textContent =
     `${SIDES[state.side].long}. Options expire ${formatDate(c.expiry_date)}, ${c.days_to_expiry} days after the snapshot. ${c.exchange}.`;
   $('verdict-line').textContent = verdictSentence(side);
