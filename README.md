@@ -14,7 +14,7 @@ A dated snapshot of how a rules-based options engine checked nine commodity futu
 numbers: tail probabilities (historical and market-implied) on a percent-distance grid, price
 percentiles, seasonal flags, the five check results and verdicts. It never holds account data, open
 positions, option prices, strikes, credits or spot prices. The capital check (gate 5) is recomputed for
-a hypothetical $50,000 account with no open positions. Tests on both sides assert that no private field
+a hypothetical $250,000 account with no open positions. Tests on both sides assert that no private field
 names appear.
 
 The calculator's `web/tables.json` holds only derived tail-probability tables built from daily futures

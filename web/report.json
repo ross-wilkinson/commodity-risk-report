@@ -2,7 +2,7 @@
  "schema_version": 1,
  "snapshot_date": "2026-11-17",
  "sample_account": {
-  "balance_usd": 50000,
+  "balance_usd": 250000,
   "open_positions": 0,
   "note": "Hypothetical account used only for the capacity check."
  },
@@ -37,7 +37,7 @@
        0.15
       ],
       "seasonal_flag": "AVOID",
-      "sample_account_contracts": 1,
+      "sample_account_contracts": 8,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "AVOID Nov-Dec: the OPEC+ year-end decision season sits on top of crude's historically weak Q4, and December is the site of the 2014 and 2018 crashes, with thin holiday liquidity amplifying them. PREFER Feb, Apr and May: refiners rebuild crude ahead of driving season into peak spring turnaround, and this is the year's genuine low-surprise window \u2014 no hurricanes, OPEC dormant between its December and June meetings. September is NOT flagged despite being the clearest bearish month in the physical calendar (turnaround plus the post-Labor-Day demand cliff plus the climatological hurricane peak): the down-drift is real in the body but probability at the short-strike band edge sits within threshold, so the effect does not reach the strike being underwritten. Aug and Oct are in-sample too and read NEUTRAL the same way \u2014 what the sample statistics do not capture is the catastrophic hurricane tail itself: a landfall-scale disruption is infrequent enough that a 26-year window has not repeated it often enough to move the tail-probability statistic, so that risk stays live even though the flag reads NEUTRAL.",
@@ -353,8 +353,8 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 1,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 8,
+      "sample_account_contracts_after_verdict": 8
      },
      "seasonal_note": "PREFER Jul, Sep and Dec: the fall demand cliff and Q4's December low are down-moves, safe for short calls \u2014 the opposite-lens reading of the same physical calendar. November stays unflagged: its Q4 down-drift is real in central tendency but the OPEC year-end decision sits directly underneath it, and a surprise cut (Nov 2016 spiked WTI ~8% intraday) is not in the tail statistic.",
      "horizon_days": 29,
@@ -675,8 +675,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 2,
-      "sample_account_contracts_after_verdict": 2
+      "sample_account_contracts": 13,
+      "sample_account_contracts_after_verdict": 13
      },
      "seasonal_note": "AVOID Jan-Mar: the engine conditions on expiry month, and through that lens NG puts behave as a momentum market \u2014 the winter weather premium priced into the option deflates through expiry, and that elevation persists at the OTM distance actually sold (downside probability at the band edge runs roughly +6 to +22 points above baseline across the three months, among the largest put-side signals in the study). PREFER May-Jun (shoulder-low rebound into the summer ramp) and Oct-Nov (pre-winter rally), all four with visibly thin down-tails. July is not flagged: its post-spring pullback is a genuine central-tendency down-drift, but probability at the band edge sits at baseline, so the effect never reaches the strike. December is the NEUTRAL month worth manual attention \u2014 a warm-December premium collapse is a live and under-sampled downside tail.",
      "horizon_days": 41,
@@ -802,7 +802,7 @@
        0.15
       ],
       "seasonal_flag": "AVOID",
-      "sample_account_contracts": 2,
+      "sample_account_contracts": 13,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "AVOID Oct-Dec: pre-winter positioning, storage-adequacy scares and first-cold-snap fears drive the genuine upside-risk window for call sellers, October carrying the fattest up-tail in the sample. PREFER Mar and Jul, where upside is measurably suppressed. PREFER Feb is the flag in this file that most deserves a second look: an earlier pass deliberately held Jan-Feb unflagged because Winter Storm Uri-type freeze-off events (Feb 2021) create catastrophic, thin-sample upside spikes that even a 26-year record cannot reliably average away, and the mechanical rule does not encode that judgment. February's suppressed up-tail is real in-sample; the catastrophe case is not in the sample. May-Jun are unflagged despite a real injection-season advance \u2014 it is a grind rather than a spike, and leaves probability at the strike distance sold at baseline.",
@@ -1083,8 +1083,8 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 6,
-      "sample_account_contracts_after_verdict": 3
+      "sample_account_contracts": 32,
+      "sample_account_contracts_after_verdict": 16
      },
      "seasonal_note": "AVOID Jan and Oct: the December-low rally into the mid-January report cluster (final production estimate, Dec-1 stocks and January WASDE all land together \u2014 the 'January surprise'), and the harvest-low rebound as harvest selling exhausts and demand and basis step in. August is NEUTRAL (-0.0201): the post-pollination decline that hurts put sellers does not thin the call side's tail enough to act on. PREFER May deserves scrutiny before use \u2014 the measured up-tail is suppressed, but May is peak planting into the first new-crop WASDE with prices often near the seasonal high and genuinely two-sided planting-weather risk, so the mechanism does not corroborate the statistic here. July is unflagged and carries the real drought-year silking-spike risk (2012-type) that no 26-year sample averages away.",
      "horizon_days": 37,
@@ -1244,7 +1244,7 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 3,
+      "sample_account_contracts": 18,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "AVOID Jul-Oct, the strongest and most coherent downside block in the whole study: the good-crop selloff begins as the July weather market resolves benignly, August's pod-fill climax delivers it (the modal outcome once moisture is adequate), and September-October run straight into harvest supply pressure and the Sep-1 stocks report, with the seasonal low classically printing in October. PREFER Jan and Mar-Jun (South American weather premium, recovery off the harvest low, and US planting-season support) and Nov-Dec (post-harvest recovery as central-Brazil pod-fill opens).",
@@ -1483,7 +1483,7 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 3,
+      "sample_account_contracts": 18,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "AVOID Nov: November carries the post-harvest recovery up-tilt. PREFER Sep mirrors the put side's harvest-pressure finding. PREFER Aug is the single most important flag in this file to read critically: August pod-fill is BIMODAL \u2014 benign weather gives the sharp good-crop selloff that dominates the sample and produces this PREFER, while drought gives a violent up-spike (the 2012 case) that is rare, catastrophic for a short call, and cannot be averaged out of a 26-year record. An earlier pass deliberately withheld a flag here for exactly that reason; the mechanical rule does not encode that judgment.",
@@ -1735,7 +1735,7 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 4,
+      "sample_account_contracts": 22,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "Wheat is grown and harvested somewhere on earth in every month, which structurally dampens calendar seasonality relative to corn and soybeans, and Black Sea geopolitical risk is a non-calendar overlay rather than a seasonal effect \u2014 so ZW carries fewer and weaker flags than the other grains. AVOID Jul: peak Northern-Hemisphere harvest pressure, with the SRW and HRW harvests and the Black Sea export surge arriving together; the textbook seasonal-low window and the strongest down-tail in ZW. July also clears the bidirectional-risk reading \u2014 the call side independently derives AVOID \u2014 meaning elevated dispersion on both tails. PREFER Oct: the post-harvest recovery.",
@@ -1967,8 +1967,8 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 4,
-      "sample_account_contracts_after_verdict": 2
+      "sample_account_contracts": 22,
+      "sample_account_contracts_after_verdict": 11
      },
      "seasonal_note": "AVOID Jul-Aug: July's harvest window carries mildly elevated upside tails alongside its downside pressure (and clears the bidirectional-risk reading \u2014 both sides independently derive AVOID), and August keeps Black Sea disruption and spring-wheat harvest weather live. Two PREFER months contradict the physical calendar and should be treated as statistical only: April is classically ZW's highest-volatility month for upside scares (peak crop-condition sensitivity, winterkill assessment, Plains drought), and February is winterkill season, whose spikes are upside spikes.",
      "horizon_days": 37,
@@ -2212,8 +2212,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 1,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 6,
+      "sample_account_contracts_after_verdict": 3
      },
      "seasonal_note": "Gold is overwhelmingly macro-driven rather than seasonal, so most months are genuinely unflagged rather than under-evidenced. AVOID Jul: the heart of the summer doldrums, where the weakest physical demand of the year meets mid-year macro repricing episodes that have repeatedly landed here and added downside specifically. PREFER Jan: turn-of-year investment allocation plus Chinese pre-Spring-Festival jeweller restocking, gold's historically strongest month. PREFER Feb rests on statistics without a supporting physical mechanism: the CNY buying pulse front-runs into January so February's in-sample strength clusters around specific macro episodes (2016, 2020, 2024, 2025). Sep-Dec are unflagged but carry real pre-Diwali, festival, wedding-season and Q4 central-bank physical demand.",
      "horizon_days": 41,
@@ -2899,8 +2899,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 1,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 6,
+      "sample_account_contracts_after_verdict": 3
      },
      "seasonal_note": "AVOID Jan and Feb. January is confirmed both statistically and fundamentally \u2014 pre-CNY jeweller restocking is a real physical demand ramp. PREFER Jun-Jul: the same summer doldrums that hurt put sellers suppress upside risk for call sellers. October is unflagged but is India's peak gold-buying month (Dhanteras/Diwali, wedding season opening) and historically one of gold's most volatile \u2014 the clearest calendar demand pull of the year, and the unflagged month most worth manual attention here.",
      "horizon_days": 41,
@@ -3375,8 +3375,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 7,
-      "sample_account_contracts_after_verdict": 3
+      "sample_account_contracts": 39,
+      "sample_account_contracts_after_verdict": 19
      },
      "seasonal_note": "AVOID Mar-May: windows running from mid-January to May cross the approach to and opening of the Center-South Brazil crush (UNICA dates the season from April); the candidate driver is new-crop harvest pressure, not the fortnightly UNICA prints, the first of which is published only after an April-expiring option has expired. PREFER Jul, Oct and Nov: the down-tail is suppressed at peak crush and again late in the year; no cited physical driver is identified for July or November, and October's windows (late August to October) end in the seasonal gap between Brazil's crush taper and India's and Thailand's ramp-up.",
      "horizon_days": 28,
@@ -3530,8 +3530,8 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 7,
-      "sample_account_contracts_after_verdict": 7
+      "sample_account_contracts": 39,
+      "sample_account_contracts_after_verdict": 39
      },
      "seasonal_note": "AVOID Jul and Oct: October windows (late August to October) carry the largest up-tail in the SB file, end in the gap between Brazil's crush taper and Asia's ramp-up, and contain the October futures' end-of-September expiry; July windows run into peak Center-South crush, where a crop or logistics disruption is the candidate driver. PREFER Mar, Apr and Dec: Mar/Apr are the up-tail counterpart of the put side's Mar-May down-tail, and December windows sit inside India's and Thailand's crush.",
      "horizon_days": 28,
@@ -3698,8 +3698,8 @@
        0.15
       ],
       "seasonal_flag": "PREFER",
-      "sample_account_contracts": 2,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 12,
+      "sample_account_contracts_after_verdict": 6
      },
      "seasonal_note": "AVOID Mar, Jun and Jul: June and July windows (mid-April to July) run through Brazil's main arabica harvest, and harvest-time supply pressure is the candidate driver; March windows sit late in the Central America/Mexico and Vietnam harvests, a weaker and less specific explanation. July is also the peak of Brazil's frost window, but frost is an up-move risk and belongs to the call side. PREFER Jan, May and Sep: no single physical driver is identified for the suppressed down-tail; September's windows (late July to September) close as Brazil's harvest ends.",
      "horizon_days": 52,
@@ -3888,7 +3888,7 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 2,
+      "sample_account_contracts": 12,
       "sample_account_contracts_after_verdict": 0
      },
      "seasonal_note": "AVOID Dec: December windows (mid-October to December) overlap Brazil's flowering and fruit-set period, which sets the next crop's size; no separate December-specific driver is identified. PREFER Apr and May: windows from mid-February to May fall after Brazil's flowering outcome is known and before its frost season opens. July is unflagged but is the peak of Brazil's frost-risk window (2021): a rare, severe up-move that a monthly tail frequency does not weight by size.",
@@ -4105,8 +4105,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 1,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 6,
+      "sample_account_contracts_after_verdict": 3
      },
      "seasonal_note": null,
      "horizon_days": 41,
@@ -4456,8 +4456,8 @@
        0.15
       ],
       "seasonal_flag": "NEUTRAL",
-      "sample_account_contracts": 1,
-      "sample_account_contracts_after_verdict": 1
+      "sample_account_contracts": 6,
+      "sample_account_contracts_after_verdict": 3
      },
      "seasonal_note": null,
      "horizon_days": 41,

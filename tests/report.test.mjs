@@ -53,7 +53,7 @@ test('summary counts add up', () => {
 test('gate rows explain every check in words', () => {
   const c = report.commodities[0];
   for (const side of ['put', 'call']) {
-    const rows = gateRows(c, side, 50000);
+    const rows = gateRows(c, side, 250000);
     assert.equal(rows.length, 5);
     for (const r of rows) assert.ok(r.meaning && r.value, `${r.key} missing text`);
   }
