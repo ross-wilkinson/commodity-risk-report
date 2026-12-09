@@ -3,24 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Commodity Options Risk Report</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>Commodity Risk Report — Ross Wilkinson, Ph.D.</title>
   <meta name="description" content="How a rules-based engine checked nine commodity futures on one morning, and why it said no to most trades. Not investment advice." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M5 24C11 23 16 17 20 11c2-3 4.5-4 7-4' fill='none' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M5 24C12 24 17 20 22 15c2-2 3.5-2.5 5-2.5' fill='none' stroke='%2338BDF8' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='2.5 2'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261208c" />
-  <link rel="stylesheet" href="report.css?v=20261208c" />
+  <script>
+    try {
+      var t = localStorage.getItem('rw-commodity:theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261209a" />
+  <link rel="stylesheet" href="report.css?v=20261209a" />
 </head>
 <body>
-  <aside class="disclaimer" aria-label="Disclaimer">
-    <strong>Not investment advice.</strong> Trading futures and options carries a substantial risk of loss.
-    This report describes one past morning. It is not a recommendation to buy or sell anything.
-  </aside>
+  <nav class="topNav" aria-label="Primary navigation">
+    <div class="topNavInner">
+      <a class="brandMark" href="#">
+        <svg class="brandIcon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#111318" />
+          <path d="M5 24C11 23 16 17 20 11c2-3 4.5-4 7-4" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M5 24C12 24 17 20 22 15c2-2 3.5-2.5 5-2.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 2" />
+        </svg>
+        <span>Commodity Risk Report</span>
+      </a>
+      <div class="navLinks">
+        <a href="#board-section">Screened</a>
+        <a href="#detail">Analysis</a>
+        <a href="#checks">Checks</a>
+        <a href="#methodology">Methodology</a>
+        <a href="calculator.html" class="navAlways">Calculator</a>
+        <a href="#other-projects">Other projects</a>
+        <button id="themeToggle" class="themeBtn" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </nav>
 
-  <main>
-    <header>
-      <p class="eyebrow" id="eyebrow">Commodity options &middot; snapshot</p>
+  <main class="pageWrap">
+    <aside class="noticeBanner" aria-label="Disclaimer">
+      <span><strong>Not investment advice.</strong> Trading futures and options carries a substantial risk of loss. This report describes one past morning and is not a recommendation to buy or sell anything.</span>
+      <a href="calculator.html">Open risk calculator &rarr;</a>
+    </aside>
+
+    <header class="heroHeader">
+      <p class="eyebrow" id="eyebrow">Quantitative risk report &middot; snapshot</p>
       <h1>Commodity options risk report</h1>
       <p class="lede">
-        Option prices are the market’s informed forecast of how far a price might move. Most months that forecast
+        Option prices are the market&rsquo;s informed forecast of how far a price might move. Most months that forecast
         is fair. Now and then fear or exuberance pushes it too far. My engine looks for those moments, and it is
         built to say no far more often than yes.
       </p>
@@ -29,19 +58,28 @@
 
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading" class="visually-hidden">Summary</h2>
-      <dl class="stats summary" id="summary"></dl>
+      <dl class="heroKpis" id="summary"></dl>
     </section>
 
-    <section class="panel" aria-labelledby="board-heading">
-      <h2 id="board-heading">Every trade the engine checked</h2>
-      <p class="note">
-        Each commodity has two possible trades: a put credit spread and a call credit spread. Select a result to
-        see why.
-      </p>
+    <section id="board-section" class="panel" aria-labelledby="board-heading">
+      <div class="panelHead">
+        <div>
+          <h2 id="board-heading">Every trade the engine checked</h2>
+          <p class="note">
+            Each commodity has two possible trades: a put credit spread and a call credit spread. Select a result to inspect its curve and five-check log.
+          </p>
+        </div>
+        <div class="boardFilter" role="group" aria-label="Filter by verdict" id="verdict-filter"></div>
+      </div>
       <div class="board-wrap">
         <table class="board" id="board">
           <thead>
-            <tr><th scope="col">Commodity</th><th scope="col">Puts</th><th scope="col">Calls</th></tr>
+            <tr>
+              <th scope="col">Commodity</th>
+              <th scope="col">20-yr price level</th>
+              <th scope="col">Puts</th>
+              <th scope="col">Calls</th>
+            </tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -53,67 +91,92 @@
         <div class="segmented" role="radiogroup" aria-label="Commodity" id="commodity-picker"></div>
         <div class="segmented" role="radiogroup" aria-label="Trade direction" id="side-picker"></div>
       </div>
-      <h2 id="detail-heading"></h2>
-      <p class="detail-sub" id="detail-sub"></p>
-      <p class="verdict-line" id="verdict-line"></p>
 
-      <figure class="chart">
-        <figcaption>
-          <strong id="chart-title"></strong>
-          <span class="note" id="chart-caption"></span>
-        </figcaption>
-        <ul class="legend" aria-hidden="true">
-          <li><span class="swatch hist"></span>History</li>
-          <li><span class="swatch market"></span>Option prices</li>
-        </ul>
-        <div class="chart-box" id="chart"></div>
-        <p class="note" id="chart-read"></p>
-        <details class="table-view">
-          <summary>Show the numbers</summary>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Chart numbers"><table id="chart-table"></table></div>
-        </details>
-      </figure>
+      <div class="detailHeader">
+        <div>
+          <h2 id="detail-heading"></h2>
+          <p class="detail-sub" id="detail-sub"></p>
+          <p class="verdict-line" id="verdict-line"></p>
+        </div>
+        <span class="badgeMeta" id="detail-meta"></span>
+      </div>
 
-      <h3>The five checks</h3>
-      <ol class="gates" id="gates"></ol>
+      <div class="detailBento">
+        <figure class="chart">
+          <figcaption>
+            <strong id="chart-title"></strong>
+            <span class="note" id="chart-caption"></span>
+          </figcaption>
+          <ul class="legend" aria-hidden="true">
+            <li><span class="swatch hist"></span>History (empirical CDF)</li>
+            <li><span class="swatch market"></span>Option prices (implied)</li>
+          </ul>
+          <div class="chart-box" id="chart"></div>
+          <p class="note" id="chart-read"></p>
+          <details class="table-view">
+            <summary>Show the numbers</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Chart numbers"><table id="chart-table"></table></div>
+          </details>
+        </figure>
 
-      <details class="season" id="season">
-        <summary>Analyst notes on the seasonal flags</summary>
-        <p class="note">My working notes on why each month is flagged for this direction. Some terms are technical.</p>
-        <p id="season-note"></p>
-      </details>
+        <div class="gatesCol">
+          <p class="gatesLabel">Five-check veto engine</p>
+          <ol class="gates" id="gates"></ol>
+
+          <details class="season" id="season">
+            <summary>Analyst notes on the seasonal flags</summary>
+            <p class="note">Working notes on why each month is flagged for this direction.</p>
+            <p id="season-note"></p>
+          </details>
+        </div>
+      </div>
     </section>
 
-    <section class="panel prose" aria-labelledby="checks-heading">
-      <h2 id="checks-heading">How the checks work</h2>
+    <section id="checks" class="panel prose" aria-labelledby="checks-heading">
+      <div class="panelHead">
+        <div>
+          <p class="eyebrow">Decision protocol</p>
+          <h2 id="checks-heading">How the checks work</h2>
+        </div>
+        <span class="badgeMeta">Rules locked before snapshot</span>
+      </div>
       <p>
-        Every trade here is a short credit spread: puts below today’s price or calls above it. The engine picks
-        the short strike, then runs five checks.
+        Every trade here is a short credit spread: puts below today&rsquo;s price or calls above it. The engine picks
+        the short strike, then runs five independent checks.
       </p>
       <dl class="rules">
-        <dt>1. Price level</dt>
-        <dd>Where today’s price sits in its 20-year range. Puts get a caution at the 65th percentile or higher.
-          Calls get a caution at the 35th or lower, and fail at the 25th or lower.</dd>
-        <dt>2. Pricing edge</dt>
-        <dd>What the option pays, divided by the average loss in past windows of the same length. Below 1.0 times
-          fails. Below 1.5 times, or an edge under $200 a contract, is a caution.</dd>
-        <dt>3. Season</dt>
-        <dd>Each commodity and month carries a flag: avoid, neutral or prefer. Avoid fails. Neutral grain and soft
-          puts get a caution during harvest or delivery season.</dd>
-        <dt>4. Cushion</dt>
-        <dd>How often the price got halfway to the strike at some point before expiry. That kind of move raises
-          margin and can force an early exit. 40% or more is a caution; 55% or more fails. A strike under 6% away is
-          also a caution.</dd>
-        <dt>5. Room in the account</dt>
-        <dd>Whether the account can hold at least one contract within its limits. No more than 25% of the account
-          can go to one commodity, or 40% to a related group such as grains.</dd>
+        <div class="ruleCard">
+          <dt>1. Price level</dt>
+          <dd>Where today&rsquo;s price sits in its 20-year range. Puts get a caution at the 65th percentile or higher. Calls get a caution at the 35th or lower, and fail at the 25th or lower.</dd>
+        </div>
+        <div class="ruleCard">
+          <dt>2. Pricing edge</dt>
+          <dd>What the option pays, divided by the average loss in past windows of the same length. Below 1.0 times fails. Below 1.5 times, or an edge under $200 a contract, is a caution.</dd>
+        </div>
+        <div class="ruleCard">
+          <dt>3. Season</dt>
+          <dd>Each commodity and month carries a flag: avoid, neutral or prefer. Avoid fails. Neutral grain and soft puts get a caution during harvest or delivery season.</dd>
+        </div>
+        <div class="ruleCard">
+          <dt>4. Cushion</dt>
+          <dd>How often the price got halfway to the strike before expiry. That move raises margin and can force an early exit. 40% or more is a caution; 55% or more fails. A strike under 6% away is also a caution.</dd>
+        </div>
+        <div class="ruleCard">
+          <dt>5. Room in the account</dt>
+          <dd>Whether the account can hold at least one contract within its limits. No more than 25% of the account can go to one commodity, or 40% to a related group such as grains.</dd>
+        </div>
       </dl>
-      <p><strong>The verdict.</strong> Any fail rules the trade out. Two or more cautions halve the size. Anything
-        else passes. The rules were written down before this snapshot was taken.</p>
+      <p><strong>The verdict.</strong> Any fail rules the trade out. Two or more cautions halve the size. Anything else passes. When there is no clean edge over the empirical distribution, the engine stands down.</p>
     </section>
 
-    <section class="panel prose" aria-labelledby="method-heading">
-      <h2 id="method-heading">Where the numbers come from</h2>
+    <section id="methodology" class="panel prose" aria-labelledby="method-heading">
+      <div class="panelHead">
+        <div>
+          <p class="eyebrow">Empirical vs. implied probability</p>
+          <h2 id="method-heading">Where the numbers come from</h2>
+        </div>
+        <a href="calculator.html" class="badgeMeta">Try your own numbers &rarr;</a>
+      </div>
       <p>
         <strong>History.</strong> For each commodity, the engine looks at past days when the price sat at a similar
         level. It counts how often the price ended at least a given distance lower, or higher, after the same number
@@ -121,46 +184,150 @@
         much that count could wobble with a different sample.
       </p>
       <p>
-        <strong>Option prices.</strong> The second line is read from that morning’s option prices across many
+        <strong>Option prices.</strong> The second line is read from that morning&rsquo;s option prices across many
         strikes, using a standard method (Breeden and Litzenberger, 1978). It shows the chance the market itself
         assigns to each move.
       </p>
       <p>
-        <strong>The gap.</strong> Option prices usually sit above history. Sellers carry the risk, so buyers pay a
-        premium for protection. The engine only trades when that premium is large enough to survive the five checks.
+        <strong>The gap.</strong> Option prices reflect the market&rsquo;s informed forecast and usually sit slightly above
+        history because sellers carry tail risk. Most of the time that premium is fair compensation for variance, leaving no edge worth taking. The engine only trades when the option-implied curve clears the empirical distribution by enough to survive all five checks.
       </p>
     </section>
 
     <section class="panel limits" aria-labelledby="limits-heading">
-      <h2 id="limits-heading">What this report leaves out</h2>
+      <div class="panelHead">
+        <div>
+          <p class="eyebrow">Scope &amp; boundaries</p>
+          <h2 id="limits-heading">What this report leaves out</h2>
+        </div>
+      </div>
       <ul id="limits"></ul>
     </section>
-
-    <section class="panel" aria-labelledby="other-projects-heading">
-      <p class="eyebrow">About &middot; Ross Wilkinson, Ph.D.</p>
-      <h2 id="other-projects-heading">Other projects</h2>
-      <p>Built by Ross Wilkinson. Explore more interactive apps from the <a href="https://ross-wilkinson.github.io/" target="_blank" rel="noreferrer">portfolio</a>:</p>
-      <ul class="other-projects">
-        <li><a href="https://openwearablevalidation.org" target="_blank" rel="noreferrer">Open Wearable Validation<span>Study sizing for wearable accuracy</span></a></li>
-        <li><a href="https://ross-wilkinson.github.io/cadence-lock-investigator/" target="_blank" rel="noreferrer">Cadence-Lock Explorer<span>40 runs comparing wrist HR and cadence</span></a></li>
-        <li><a href="https://ross-wilkinson.github.io/cycling-sim/#/tour" target="_blank" rel="noreferrer">Tour de France Simulator<span>126 stages across 2022–2027 start lists</span></a></li>
-        <li><a href="https://ross-wilkinson.github.io/hyrox-method/" target="_blank" rel="noreferrer">HYROX Conditioning Method<span>HRR zones, 38-min 4×4, and station medal standards</span></a></li>
-        <li><a href="https://ross-wilkinson.github.io/field-physiology-labs/" target="_blank" rel="noreferrer">Field Physiology Labs<span>Six study-abroad wearable labs</span></a></li>
-      </ul>
-    </section>
-
-    <footer class="note">
-      <p id="footer-asof"></p>
-      <p>
-        By Ross Wilkinson. The engine is private. This page is built from an exported summary that holds only
-        probabilities, percentiles and check results. Want to test your own numbers?
-        <a href="calculator.html">Try the risk calculator</a>.
-      </p>
-      <p><strong>STRICTLY NOT INVESTMENT ADVICE.</strong> Trading commodity futures and options carries substantial
-        risk of loss. Never risk money you cannot afford to lose.</p>
-    </footer>
   </main>
+
+  <footer id="other-projects" class="siteFooter" aria-labelledby="other-projects-heading">
+    <div class="siteFooterInner">
+      <div class="siteFooterHead">
+        <p id="other-projects-heading" class="siteFooterTitle">Commodity Risk Report &mdash; Ross Wilkinson, Ph.D.</p>
+        <p class="siteFooterMeta">More interactive tools from <a href="https://ross-wilkinson.github.io/" target="_blank" rel="noreferrer">my portfolio</a>.</p>
+      </div>
+      <div class="siteFooterLegal">
+        <p id="footer-asof"></p>
+        <p>
+          The engine is private. This page is built from an exported summary that holds only probabilities, percentiles and check results.
+          <a href="calculator.html">Try the risk calculator</a>.
+        </p>
+        <p><strong>STRICTLY NOT INVESTMENT ADVICE.</strong> Trading commodity futures and options carries substantial risk of loss. Never risk money you cannot afford to lose.</p>
+      </div>
+      <ul class="footerProductGrid">
+        <li>
+          <a class="footerProductCard" href="https://ross-wilkinson.github.io/" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#1D1D1F" />
+              <path d="M6 17h4.5l2.5-6 4 11 3-7 2 2H26" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">Portfolio</span>
+              <span class="footerProductDesc">Applied physiology, wearables, and simulation tools</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="footerProductCard" href="https://openwearablevalidation.org" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="owv-bg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0a101d" />
+                  <stop offset="1" stop-color="#1e293b" />
+                </linearGradient>
+                <linearGradient id="owv-cyan" x1="7" y1="11" x2="28" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#2563eb" />
+                </linearGradient>
+                <linearGradient id="owv-gold" x1="7" y1="25" x2="28" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f59e0b" />
+                  <stop offset="1" stop-color="#fbbf24" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="8" fill="url(#owv-bg)" />
+              <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="rgba(56, 189, 248, 0.28)" stroke-width="0.75" />
+              <line x1="7" y1="9.5" x2="29" y2="9.5" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="7" y1="26.5" x2="29" y2="26.5" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="6" y1="18" x2="30" y2="18" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1" stroke-dasharray="3 3" />
+              <path d="M 9 7.5 L 6.5 7.5 L 6.5 28.5 L 9 28.5" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 27 7.5 L 29.5 7.5 L 29.5 28.5 L 27 28.5" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 7.5 11.5 C 13.5 12.8, 19.5 16.2, 27 17.5" stroke="url(#owv-cyan)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 7.5 24.5 C 13.5 23.2, 19.5 19.8, 27 18.5" stroke="url(#owv-gold)" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="13" y1="16.5" x2="13" y2="19.5" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" />
+              <line x1="20" y1="16.5" x2="20" y2="19.5" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" />
+              <circle cx="27.5" cy="18" r="3" fill="#0a101d" stroke="#eda100" stroke-width="1.4" />
+              <circle cx="27.5" cy="18" r="1.1" fill="#ffffff" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">Open Wearable Validation</span>
+              <span class="footerProductDesc">Study sizing and Bland-Altman accuracy checks</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="footerProductCard" href="https://ross-wilkinson.github.io/cadence-lock-investigator/" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#1D1D1F" />
+              <path d="M5 18h4.5l2.5-7 3.5 11 3-8 2.5 4H27" fill="none" stroke="#FF375F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="23.5" cy="10.5" r="2.5" fill="#FF9F0A" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">Cadence-Lock Explorer</span>
+              <span class="footerProductDesc">40 runs comparing wrist HR, ECG, and cadence</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="footerProductCard" href="https://ross-wilkinson.github.io/cycling-sim/#/tour" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="9" fill="#111318" />
+              <path d="M5 26L14.5 11.5L20 19.5L24.5 13.5L31 26H5Z" fill="#EAB308" fill-opacity="0.22" stroke="#EAB308" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="14.5" cy="11.5" r="2.2" fill="#FACC15" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">Tour de France Simulator</span>
+              <span class="footerProductDesc">126 stages across 2022&ndash;2027 start lists</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="footerProductCard" href="https://ross-wilkinson.github.io/hyrox-method/" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#5C800F" />
+              <rect x="6" y="15" width="3.5" height="11" rx="1.5" fill="#FFFFFF" />
+              <rect x="11.5" y="8" width="3.5" height="18" rx="1.5" fill="#FFFFFF" />
+              <rect x="17" y="8" width="3.5" height="18" rx="1.5" fill="#FFFFFF" />
+              <rect x="22.5" y="12" width="3.5" height="14" rx="1.5" fill="#FFFFFF" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">HYROX Conditioning Method</span>
+              <span class="footerProductDesc">HRR zones, 38-min 4&times;4, and medal standards</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="footerProductCard" href="https://ross-wilkinson.github.io/field-physiology-labs/" target="_blank" rel="noreferrer">
+            <svg class="footerProductIcon" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#661D9D" />
+              <path d="M5 23L13 11l5 7 3.5-4.5L27 23H5Z" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+              <circle cx="22.5" cy="9.5" r="2" fill="#E9D5FF" />
+            </svg>
+            <span class="footerProductBody">
+              <span class="footerProductName">Field Physiology Labs</span>
+              <span class="footerProductDesc">Six study-abroad wearable labs and O2 calculator</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
   <div class="tooltip" id="tooltip" role="status" hidden></div>
-  <script type="module" src="report.js?v=20261208c"></script>
+  <script type="module" src="report.js?v=20261209a"></script>
 </body>
 </html>

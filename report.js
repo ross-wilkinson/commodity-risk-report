@@ -1,6 +1,9 @@
+import { initThemeToggle } from './theme.js?v=20261209a';
 import {
-  GATES, SIDES, STATUS, VERDICT, chartPoints, formatDate, gateRows, pct, summarize, verdictSentence,
-} from './report-model.js?v=20261208c';
+  SIDES, STATUS, VERDICT, chartPoints, formatDate, gateRows, ordinal, pct, summarize, verdictSentence,
+} from './report-model.js?v=20261209a';
+
+initThemeToggle();
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -8,34 +11,95 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const report = await (await fetch('report.json', { cache: 'no-cache' })).json();
 const date = formatDate(report.snapshot_date);
 const balance = report.sample_account.balance_usd;
-const state = { symbol: report.commodities[0].symbol, side: 'put' };
+const state = { symbol: report.commodities[0].symbol, side: 'put', filter: 'ALL' };
 
-// ---------- Header, summary and board ----------
+// ---------- Header and KPI summary ----------
 
 $('eyebrow').textContent = `Commodity options · snapshot of ${date}`;
 const sum = summarize(report);
 $('intro').textContent =
-  `On the morning of ${date}, the engine checked ${sum.total} possible trades across nine commodity futures. ` +
+  `On the morning of ${date}, the engine checked ${sum.total} possible trades across ${report.commodities.length} commodity futures. ` +
   `Here is what it found, for a sample $${balance.toLocaleString('en-US')} account with no other trades.`;
 
+const passingLabels = [];
+for (const c of report.commodities) {
+  for (const s of ['put', 'call']) {
+    if (c.sides[s].verdict === 'APPROVED') {
+      passingLabels.push(`${c.symbol} ${SIDES[s].short.toLowerCase()}`);
+    }
+  }
+}
+
 $('summary').innerHTML = [
-  ['Trades checked', sum.total, ''],
-  ['Passes', sum.APPROVED, 'good'],
-  ['Half size', sum.CONDITIONAL, 'warn'],
-  ['Ruled out', sum.DISQUALIFIED, 'bad'],
-].map(([k, v, tone]) => `<div class="${tone}"><dt>${tone ? `<span class="dot ${tone}" aria-hidden="true"></span>` : ''}${k}</dt><dd>${v}</dd></div>`).join('');
+  ['Trades checked', sum.total, '', `${report.commodities.length} futures · puts & calls`],
+  ['Passes', sum.APPROVED, 'good', passingLabels.length ? passingLabels.join(', ') : 'None in snapshot'],
+  ['Half size', sum.CONDITIONAL, 'warn', '2+ cautions · 50% size limit'],
+  ['Ruled out', sum.DISQUALIFIED, 'bad', 'Failed 1+ of 5 veto checks'],
+].map(([k, v, tone, sub]) => `
+  <div class="kpiCard">
+    <dt class="kpiLabel">${tone ? `<span class="dot ${tone}" aria-hidden="true"></span>` : ''}${k}</dt>
+    <dd class="kpiValue ${tone}">${v}</dd>
+    <span class="kpiSub">${esc(sub)}</span>
+  </div>`).join('');
 
 const chip = (verdict) => {
   const v = VERDICT[verdict];
   return `<span class="chip ${v.tone}"><span class="chip-icon" aria-hidden="true">${v.icon}</span>${v.label}</span>`;
 };
 
-$('board').querySelector('tbody').innerHTML = report.commodities.map((c) => `
-  <tr>
-    <th scope="row">${esc(c.name)}</th>
-    ${['put', 'call'].map((s) => `<td><button type="button" class="board-btn" data-symbol="${c.symbol}" data-side="${s}"
-      aria-label="${esc(c.name)} ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}">${chip(c.sides[s].verdict)}</button></td>`).join('')}
-  </tr>`).join('');
+// ---------- Filter bar & screening matrix ----------
+
+const FILTERS = [
+  ['ALL', `All (${sum.total})`],
+  ['APPROVED', `Passes (${sum.APPROVED})`],
+  ['CONDITIONAL', `Half size (${sum.CONDITIONAL})`],
+  ['DISQUALIFIED', `Ruled out (${sum.DISQUALIFIED})`],
+];
+
+function renderBoard() {
+  $('verdict-filter').innerHTML = FILTERS.map(([key, label]) =>
+    `<button type="button" aria-pressed="${state.filter === key}" data-filter="${key}">${esc(label)}</button>`).join('');
+
+  const rows = report.commodities.filter((c) => {
+    if (state.filter === 'ALL') return true;
+    return c.sides.put.verdict === state.filter || c.sides.call.verdict === state.filter;
+  });
+
+  $('board').querySelector('tbody').innerHTML = rows.map((c) => {
+    const pctile = Math.round(c.price_percentile * 100);
+    const activeRow = c.symbol === state.symbol ? ' class="is-row-active"' : '';
+    return `
+      <tr${activeRow}>
+        <th scope="row">
+          <div class="cmdCell">
+            <span class="cmdSym">${esc(c.symbol)}</span>
+            <div class="cmdMeta">
+              <span class="cmdName">${esc(c.name)}</span>
+              <span class="cmdSub">${esc(c.exchange)} · ${c.days_to_expiry}d DTE</span>
+            </div>
+          </div>
+        </th>
+        <td class="pctCell">
+          <div class="pctBarWrap">
+            <span class="pctTrack" aria-hidden="true"><span class="pctFill" style="width:${pctile}%"></span></span>
+            <span class="pctVal">${ordinal(pctile)}</span>
+          </div>
+        </td>
+        ${['put', 'call'].map((s) => {
+          const isSelected = c.symbol === state.symbol && s === state.side;
+          return `<td><button type="button" class="board-btn${isSelected ? ' is-selected' : ''}" data-symbol="${c.symbol}" data-side="${s}"
+            aria-label="${esc(c.name)} ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}">${chip(c.sides[s].verdict)}</button></td>`;
+        }).join('')}
+      </tr>`;
+  }).join('');
+}
+
+$('verdict-filter').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-filter]');
+  if (!btn) return;
+  state.filter = btn.dataset.filter;
+  renderBoard();
+});
 
 $('board').addEventListener('click', (e) => {
   const btn = e.target.closest('.board-btn');
@@ -74,16 +138,16 @@ function select(symbol, side) {
 
 // ---------- Chart ----------
 
-const R = 20, T = 20, B = 48;
-let W = 680, H = 320, L = 52;
+const R = 18, T = 20, B = 46;
+let W = 640, H = 320, L = 50;
 
 function drawChart(c, side) {
   const pts = chartPoints(side);
   const box = $('chart');
   $('tooltip').hidden = true;
-  W = Math.max(300, Math.round(box.clientWidth || 680));
-  H = W < 520 ? 260 : 320;
-  L = W < 520 ? 40 : 52;
+  W = Math.max(280, Math.round(box.clientWidth || 640));
+  H = W < 480 ? 250 : 320;
+  L = W < 480 ? 38 : 50;
   if (!side.priced || pts.length < 5) {
     box.innerHTML = '<p class="note empty">No chart: the engine could not place a strike for this trade.</p>';
     $('chart-table').innerHTML = '';
@@ -112,7 +176,6 @@ function drawChart(c, side) {
   for (let v = 0; v <= yTop + 1e-9; v += step) yTicks.push(+v.toFixed(2));
   const xTicks = [1, 5, 10, 15, 20, 25];
 
-  // Direct labels where the two lines sit furthest apart, pushed apart if they collide.
   const both = pts.filter((p) => p.market != null && p.distance_pct >= 3 && p.distance_pct <= 18);
   let labels = '';
   if (both.length) {
@@ -196,19 +259,22 @@ function drawChart(c, side) {
 function render() {
   const c = report.commodities.find((k) => k.symbol === state.symbol);
   const side = c.sides[state.side];
-  radios($('commodity-picker'), report.commodities.map((k) => [k.symbol, k.name]), state.symbol, (v) => select(v, state.side));
+  renderBoard();
+
+  radios($('commodity-picker'), report.commodities.map((k) => [k.symbol, `${k.symbol} · ${k.name}`]), state.symbol, (v) => select(v, state.side));
   radios($('side-picker'), [['put', SIDES.put.short], ['call', SIDES.call.short]], state.side, (v) => select(state.symbol, v));
 
   $('detail-heading').innerHTML = `${esc(c.name)} ${esc(SIDES[state.side].short.toLowerCase())} ${chip(side.verdict)}`;
   $('detail-sub').textContent =
-    `${SIDES[state.side].long}. Options expire ${formatDate(c.expiry_date)}, ${c.days_to_expiry} days after the snapshot. ${c.exchange}.`;
+    `${SIDES[state.side].long}. Options expire ${formatDate(c.expiry_date)}, ${c.days_to_expiry} days after the snapshot.`;
+  $('detail-meta').textContent = `${c.exchange} · ${ordinal(Math.round(c.price_percentile * 100))} pctile`;
   $('verdict-line').textContent = verdictSentence(side);
 
   const dirWord = SIDES[state.side].dir;
   $('chart-title').textContent = `Chance the price ends at least this far ${dirWord} today’s price by expiry`;
   const yrs = `${c.history_start.slice(0, 4)}–${c.history_end.slice(0, 4)}`;
   $('chart-caption').textContent = side.history_windows
-    ? ` History: ${side.history_windows.toLocaleString('en-US')} past ${side.horizon_days}-day windows from ${yrs} at a similar price level (about ${Math.round(side.independent_windows)} that don’t overlap).`
+    ? `History: ${side.history_windows.toLocaleString('en-US')} past ${side.horizon_days}-day windows from ${yrs} at a similar price level (about ${Math.round(side.independent_windows)} non-overlapping).`
     : '';
   drawChart(c, side);
   $('chart-read').textContent = side.priced
@@ -218,8 +284,10 @@ function render() {
   $('gates').innerHTML = gateRows(c, state.side, balance).map((g) => {
     const s = STATUS[g.status];
     return `<li class="gate">
-      <span class="gate-status ${s.tone}"><span class="chip-icon" aria-hidden="true">${s.icon}</span>${s.label}</span>
-      <span class="gate-name">${esc(g.name)}</span>
+      <div class="gateTop">
+        <span class="gate-name">${esc(g.name)}</span>
+        <span class="gate-status ${s.tone}"><span class="chip-icon" aria-hidden="true">${s.icon}</span>${s.label}</span>
+      </div>
       <span class="gate-value">${esc(g.value)}</span>
       <span class="gate-meaning">${esc(g.meaning)}</span>
     </li>`;
