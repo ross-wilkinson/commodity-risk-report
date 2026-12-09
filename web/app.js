@@ -1,4 +1,7 @@
-import { CONTRACTS, assessTrade, tailProbability } from './model.js';
+import { initThemeToggle } from './theme.js?v=20261209a';
+import { CONTRACTS, assessTrade, tailProbability } from './model.js?v=20261209a';
+
+initThemeToggle();
 
 const $ = (id) => document.getElementById(id);
 const pct = (p, digits = 1) => `${(p * 100).toFixed(digits)}%`;
