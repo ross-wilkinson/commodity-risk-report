@@ -82,3 +82,47 @@ export function assessTrade({ side, price, shortStrike, longStrike, credit, dte,
     verdict,
   };
 }
+
+/**
+ * Parse and validate calculator prefill query parameters from URLSearchParams.
+ * Only validated fields are returned so inputs are never corrupted or fabricated.
+ */
+export function parseCalculatorParams(search, contracts = CONTRACTS, tables = null) {
+  const params = new URLSearchParams(search || '');
+  const rawSymbol = params.get('symbol')?.trim().toUpperCase() || null;
+  const rawSide = params.get('side')?.trim().toLowerCase() || null;
+  const hasHandoffParam = ['symbol', 'side', 'price', 'short', 'long', 'credit', 'dte'].some((k) => params.has(k));
+
+  let symbol = null;
+  let unsupportedSymbol = null;
+  if (rawSymbol) {
+    const inContracts = Object.hasOwn(contracts, rawSymbol);
+    const inTables = !tables || Boolean(tables.symbols?.[rawSymbol]);
+    if (inContracts && inTables) symbol = rawSymbol;
+    else unsupportedSymbol = rawSymbol;
+  }
+
+  const side = rawSide === 'put' || rawSide === 'call' ? rawSide : null;
+
+  const positive = (key) => {
+    if (!params.has(key)) return null;
+    const raw = params.get(key);
+    if (raw == null || raw.trim() === '') return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+
+  const dte = positive('dte');
+  const price = positive('price');
+  const short = positive('short');
+  const long = positive('long');
+  const credit = positive('credit');
+
+  return {
+    loadedFromReport: hasHandoffParam,
+    symbol,
+    unsupportedSymbol,
+    side,
+    values: { dte, price, short, long, credit },
+  };
+}

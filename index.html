@@ -13,8 +13,8 @@
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261209a" />
-  <link rel="stylesheet" href="report.css?v=20261209a" />
+  <link rel="stylesheet" href="styles.css?v=20261211a" />
+  <link rel="stylesheet" href="report.css?v=20261211a" />
 </head>
 <body>
   <nav class="topNav" aria-label="Primary navigation">
@@ -27,13 +27,15 @@
         </svg>
         <span>Commodity Risk Report</span>
       </a>
-      <div class="navLinks">
-        <a href="#board-section">Screened</a>
-        <a href="#detail">Analysis</a>
-        <a href="#checks">Checks</a>
-        <a href="#methodology">Methodology</a>
-        <a href="calculator.html" class="navAlways">Calculator</a>
-        <a href="#other-projects">Other projects</a>
+      <div class="navRight">
+        <div class="navLinks">
+          <a href="#board-section">Screened</a>
+          <a href="#detail">Analysis</a>
+          <a href="#checks">Checks</a>
+          <a href="#methodology">Methodology</a>
+          <a href="calculator.html" class="navAlways">Calculator</a>
+          <a href="#other-projects">Other projects</a>
+        </div>
         <button id="themeToggle" class="themeBtn" type="button" aria-label="Switch theme"></button>
       </div>
     </div>
@@ -61,76 +63,86 @@
       <dl class="heroKpis" id="summary"></dl>
     </section>
 
-    <section id="board-section" class="panel" aria-labelledby="board-heading">
-      <div class="panelHead">
-        <div>
-          <h2 id="board-heading">Every trade the engine checked</h2>
-          <p class="note">
-            Each commodity has two possible trades: a put credit spread and a call credit spread. Select a result to inspect its curve and five-check log.
-          </p>
+    <div class="masterDetailWrap">
+      <section id="board-section" class="panel" aria-labelledby="board-heading">
+        <div class="panelHead">
+          <div>
+            <h2 id="board-heading">Every trade the engine checked</h2>
+            <p class="note">
+              Each commodity has two possible trades: a put credit spread and a call credit spread. Select a result to inspect its curve and five-check log.
+            </p>
+          </div>
+          <div class="boardFilter" role="group" aria-label="Filter by verdict" id="verdict-filter"></div>
         </div>
-        <div class="boardFilter" role="group" aria-label="Filter by verdict" id="verdict-filter"></div>
-      </div>
-      <div class="board-wrap">
-        <table class="board" id="board">
-          <thead>
-            <tr>
-              <th scope="col">Commodity</th>
-              <th scope="col">20-yr price level</th>
-              <th scope="col">Puts</th>
-              <th scope="col">Calls</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel detail" id="detail" aria-labelledby="detail-heading" tabindex="-1">
-      <div class="pickers">
-        <div class="segmented" role="radiogroup" aria-label="Commodity" id="commodity-picker"></div>
-        <div class="segmented" role="radiogroup" aria-label="Trade direction" id="side-picker"></div>
-      </div>
-
-      <div class="detailHeader">
-        <div>
-          <h2 id="detail-heading"></h2>
-          <p class="detail-sub" id="detail-sub"></p>
-          <p class="verdict-line" id="verdict-line"></p>
+        <div class="board-wrap">
+          <table class="board" id="board">
+            <thead>
+              <tr>
+                <th scope="col">Commodity</th>
+                <th scope="col">20-yr price level</th>
+                <th scope="col">Puts</th>
+                <th scope="col">Calls</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
-        <span class="badgeMeta" id="detail-meta"></span>
-      </div>
+      </section>
 
-      <div class="detailBento">
-        <figure class="chart">
-          <figcaption>
-            <strong id="chart-title"></strong>
-            <span class="note" id="chart-caption"></span>
-          </figcaption>
-          <ul class="legend" aria-hidden="true">
-            <li><span class="swatch hist"></span>History (empirical CDF)</li>
-            <li><span class="swatch market"></span>Option prices (implied)</li>
-          </ul>
-          <div class="chart-box" id="chart"></div>
-          <p class="note" id="chart-read"></p>
-          <details class="table-view">
-            <summary>Show the numbers</summary>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Chart numbers"><table id="chart-table"></table></div>
-          </details>
-        </figure>
-
-        <div class="gatesCol">
-          <p class="gatesLabel">Five-check veto engine</p>
-          <ol class="gates" id="gates"></ol>
-
-          <details class="season" id="season">
-            <summary>Analyst notes on the seasonal flags</summary>
-            <p class="note">Working notes on why each month is flagged for this direction.</p>
-            <p id="season-note"></p>
-          </details>
+      <section class="panel detail" id="detail" aria-labelledby="detail-heading" tabindex="-1">
+        <div class="detailHeader">
+          <div class="detailTitleBlock">
+            <h2 id="detail-heading"></h2>
+            <p class="detail-sub" id="detail-sub"></p>
+            <p class="verdict-line" id="verdict-line"></p>
+          </div>
+          <div class="detailControls">
+            <div class="detailControlRow">
+              <div class="segmented" role="radiogroup" aria-label="Trade direction" id="side-picker"></div>
+              <div class="detailPager" role="group" aria-label="Cycle commodities">
+                <button type="button" id="prev-commodity" class="pagerBtn" aria-label="Previous commodity">&larr; Prev</button>
+                <span id="detail-position" class="pagerPos" aria-live="polite">1 / 1</span>
+                <button type="button" id="next-commodity" class="pagerBtn" aria-label="Next commodity">Next &rarr;</button>
+              </div>
+            </div>
+            <div class="detailControlRow">
+              <span class="badgeMeta" id="detail-meta"></span>
+              <a id="load-in-calc" class="calcHandoffBtn" href="calculator.html">Load in Calculator &rarr;</a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="detailBento" id="detail-bento">
+          <figure class="chart">
+            <figcaption>
+              <strong id="chart-title"></strong>
+              <span class="note" id="chart-caption"></span>
+            </figcaption>
+            <ul class="legend" aria-hidden="true">
+              <li><span class="swatch hist"></span>History (empirical CDF)</li>
+              <li><span class="swatch market"></span>Option prices (implied)</li>
+            </ul>
+            <div class="chart-box" id="chart"></div>
+            <p class="note" id="chart-read"></p>
+            <details class="table-view">
+              <summary>Show the numbers</summary>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Chart numbers"><table id="chart-table"></table></div>
+            </details>
+          </figure>
+
+          <div class="gatesCol">
+            <p class="gatesLabel">Five-check veto engine</p>
+            <ol class="gates" id="gates"></ol>
+
+            <details class="season" id="season">
+              <summary>Analyst notes on the seasonal flags</summary>
+              <p class="note">Working notes on why each month is flagged for this direction.</p>
+              <p id="season-note"></p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section id="checks" class="panel prose" aria-labelledby="checks-heading">
       <div class="panelHead">
@@ -328,6 +340,6 @@
   </footer>
 
   <div class="tooltip" id="tooltip" role="status" hidden></div>
-  <script type="module" src="report.js?v=20261209a"></script>
+  <script type="module" src="report.js?v=20261211a"></script>
 </body>
 </html>

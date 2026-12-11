@@ -1,5 +1,5 @@
-import { initThemeToggle } from './theme.js?v=20261209a';
-import { CONTRACTS, assessTrade, tailProbability } from './model.js?v=20261209a';
+import { initThemeToggle } from './theme.js?v=20261211a';
+import { CONTRACTS, assessTrade, parseCalculatorParams, tailProbability } from './model.js?v=20261211a';
 
 initThemeToggle();
 
@@ -16,6 +16,22 @@ for (const [symbol, c] of Object.entries(CONTRACTS)) {
   $('symbol').append(option);
 }
 $('asof').textContent = `Tables built ${tables.generated} from daily front-month closes, ${tables.symbols.CL.history_start.slice(0, 4)} to ${tables.symbols.CL.history_end.slice(0, 4)}.`;
+
+const handoff = parseCalculatorParams(window.location.search, CONTRACTS, tables);
+if (handoff.symbol) $('symbol').value = handoff.symbol;
+if (handoff.side) $('side').value = handoff.side;
+for (const key of ['dte', 'price', 'short', 'long', 'credit']) {
+  if (handoff.values[key] != null) $(key).value = String(handoff.values[key]);
+}
+if (handoff.loadedFromReport) {
+  const notice = $('handoff-notice');
+  const activeContract = CONTRACTS[$('symbol').value];
+  const sideLabel = $('side').value === 'call' ? 'Calls' : 'Puts';
+  notice.textContent = handoff.unsupportedSymbol
+    ? `Loaded from Morning Report · ${handoff.unsupportedSymbol} is not in the calculator tables; showing ${activeContract.name} ${sideLabel}`
+    : `Loaded from Morning Report · ${activeContract.name} ${sideLabel}`;
+  notice.hidden = false;
+}
 
 const VERDICTS = {
   'no-edge': {

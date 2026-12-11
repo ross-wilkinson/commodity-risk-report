@@ -48,7 +48,7 @@
   flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
@@ -195,6 +195,18 @@
 
 .board tbody tr.is-row-active {
   background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.boardEmpty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 28px 16px;
+}
+
+.sideMiniLabel {
+  display: none;
 }
 
 .board tbody th {
@@ -301,22 +313,25 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Interactive Detail Section */
+/* Master-Detail Workspace & Interactive Detail Section */
+.masterDetailWrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+#board-section,
+#detail {
+  min-width: 0;
+}
+
 .detail:focus {
   outline: none;
 }
 
 #detail {
   scroll-margin-top: 72px;
-}
-
-.pickers {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-  margin-bottom: 18px;
 }
 
 .segmented {
@@ -357,9 +372,108 @@ summary:focus-visible {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 14px 18px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
+}
+
+.detailTitleBlock {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.detailControls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.detailControlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.detailPager {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.pagerBtn {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pagerBtn:hover:not(:disabled) {
+  background: var(--surface-1);
+  color: var(--fg);
+}
+
+.pagerBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pagerBtn:focus-visible,
+.calcHandoffBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pagerPos {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.calcHandoffBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #0066cc;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s ease;
+}
+
+.calcHandoffBtn:hover {
+  filter: brightness(1.08);
+}
+
+:root[data-theme="dark"] .calcHandoffBtn {
+  background: #0a84ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .calcHandoffBtn {
+    background: #0a84ff;
+  }
 }
 
 #detail-heading {
@@ -746,9 +860,124 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+@media (min-width: 1100px) {
+  .masterDetailWrap {
+    grid-template-columns: 388px minmax(0, 1fr);
+  }
+  #board-section {
+    position: sticky;
+    top: 68px;
+    align-self: start;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    padding: 20px 20px;
+  }
+  #board-section .panelHead {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  #board-section .boardFilter button {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+  #board-section .board-wrap {
+    overflow-x: visible;
+  }
+  #board-section .board thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  #board-section .board tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    align-items: center;
+  }
+  #board-section .board tbody tr:first-child {
+    border-top: 0;
+  }
+  #board-section .board tbody th,
+  #board-section .board tbody td {
+    padding: 0;
+    border-top: 0;
+  }
+  #board-section .board tbody td.pctCell {
+    justify-self: end;
+  }
+  #board-section .pctTrack {
+    width: 42px;
+  }
+  #board-section .board tbody td.sideCell[data-side="put"] {
+    justify-self: start;
+  }
+  #board-section .board tbody td.sideCell[data-side="call"] {
+    justify-self: end;
+  }
+  #board-section .board-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px 3px 8px;
+    margin: -3px -6px -3px -8px;
+    border-radius: 999px;
+  }
+  #board-section .board-btn.is-selected {
+    background: var(--surface-1);
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  #board-section .board-btn.is-selected .chip {
+    outline: none;
+  }
+  #board-section .sideMiniLabel {
+    display: inline;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  #board-section .board-btn.is-selected .sideMiniLabel {
+    color: var(--fg);
+  }
+  #board-section .boardEmptyRow {
+    display: block;
+    padding: 0;
+  }
+  #board-section .boardEmpty {
+    display: block;
+    padding: 24px 12px;
+  }
+  /* Keep chart & 5-check cards spacious inside the right Inspector column */
+  .detailBento {
+    grid-template-columns: 1fr;
+  }
+  .gates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .gate:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 960px) {
   .detailBento {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .detailControls {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .detailControlRow {
+    justify-content: flex-start;
   }
 }
 
