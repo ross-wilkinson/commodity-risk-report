@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gateRows, ordinal, summarize, verdictSentence } from '../web/report-model.js';
+import { buildCalculatorUrl, gateRows, ordinal, resolveFilterSelection, summarize, verdictSentence } from '../web/report-model.js';
 
 const report = JSON.parse(readFileSync(new URL('../web/report.json', import.meta.url)));
 
@@ -66,4 +66,52 @@ test('verdict sentence names the failing checks', () => {
 
 test('ordinals', () => {
   assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 94].map(ordinal), ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '94th']);
+});
+
+test('filter sync keeps matching (symbol, side) and jumps to first matching commodity + side when mismatched', () => {
+  // Initial (CL, put) is DISQUALIFIED; filtering to APPROVED must jump to (CL, call).
+  const toApproved = resolveFilterSelection(report.commodities, 'CL', 'put', 'APPROVED');
+  assert.equal(toApproved.symbol, 'CL');
+  assert.equal(toApproved.side, 'call');
+  assert.equal(toApproved.visible.length, summarize(report).APPROVED);
+
+  // From (CL, call) filtering to CONDITIONAL must jump to first conditional commodity (ZC, call).
+  const toConditional = resolveFilterSelection(report.commodities, 'CL', 'call', 'CONDITIONAL');
+  assert.equal(toConditional.symbol, 'ZC');
+  assert.equal(toConditional.side, 'call');
+
+  // If current (ZC, call) already matches CONDITIONAL, keep it.
+  const keepConditional = resolveFilterSelection(report.commodities, 'ZC', 'call', 'CONDITIONAL');
+  assert.equal(keepConditional.symbol, 'ZC');
+  assert.equal(keepConditional.side, 'call');
+
+  // 0-match filter resolves cleanly without throwing.
+  const empty = resolveFilterSelection([], 'CL', 'put', 'APPROVED');
+  assert.equal(empty.symbol, null);
+  assert.equal(empty.visible.length, 0);
+});
+
+test('Load in Calculator URL builds query params from real snapshot fields only', () => {
+  const cl = report.commodities.find((c) => c.symbol === 'CL');
+  const url = buildCalculatorUrl(cl, 'call');
+  const params = new URLSearchParams(url.split('?')[1]);
+  assert.equal(params.get('symbol'), 'CL');
+  assert.equal(params.get('side'), 'call');
+  assert.equal(params.get('dte'), String(cl.days_to_expiry));
+  assert.equal(params.has('price'), false);
+  assert.equal(params.has('short'), false);
+  assert.equal(params.has('long'), false);
+  assert.equal(params.has('credit'), false);
+
+  // When optional real quote fields exist on a snapshot object, they are included cleanly.
+  const withQuotes = {
+    ...cl,
+    price: 71.5,
+    sides: { ...cl.sides, put: { ...cl.sides.put, short_strike: 65, long_strike: 62, credit: 0.45 } },
+  };
+  const richParams = new URLSearchParams(buildCalculatorUrl(withQuotes, 'put').split('?')[1]);
+  assert.equal(richParams.get('price'), '71.5');
+  assert.equal(richParams.get('short'), '65');
+  assert.equal(richParams.get('long'), '62');
+  assert.equal(richParams.get('credit'), '0.45');
 });

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assessTrade, snapHorizon, tailProbability } from '../web/model.js';
+import { CONTRACTS, assessTrade, parseCalculatorParams, snapHorizon, tailProbability } from '../web/model.js';
 
 const tables = JSON.parse(readFileSync(new URL('../web/tables.json', import.meta.url)));
 const base = { side: 'put', price: 70, shortStrike: 62, longStrike: 60, credit: 0.2, dte: 30, balance: 25000, riskPct: 2, dollarsPerPoint: 1000 };
@@ -39,4 +39,25 @@ test('rejects malformed spreads', () => {
   assert.ok(assessTrade({ ...base, longStrike: 64 }, tables, 'CL').errors.length > 0);
   assert.ok(assessTrade({ ...base, credit: 2 }, tables, 'CL').errors.length > 0);
   assert.ok(assessTrade({ ...base, shortStrike: 72, longStrike: 70 }, tables, 'CL').errors.length > 0);
+});
+
+test('parseCalculatorParams validates and extracts URLSearchParams prefill fields safely', () => {
+  const empty = parseCalculatorParams('', CONTRACTS, tables);
+  assert.equal(empty.loadedFromReport, false);
+  assert.equal(empty.symbol, null);
+
+  const valid = parseCalculatorParams('?symbol=ng&side=call&dte=41&price=3.5&short=4.2&long=4.5&credit=0.05', CONTRACTS, tables);
+  assert.equal(valid.loadedFromReport, true);
+  assert.equal(valid.symbol, 'NG');
+  assert.equal(valid.unsupportedSymbol, null);
+  assert.equal(valid.side, 'call');
+  assert.deepEqual(valid.values, { dte: 41, price: 3.5, short: 4.2, long: 4.5, credit: 0.05 });
+
+  // Unsupported symbol (e.g. SI from report.json) or invalid numbers are ignored without crashing.
+  const unsupported = parseCalculatorParams('?symbol=SI&side=bogus&dte=-5&price=abc', CONTRACTS, tables);
+  assert.equal(unsupported.loadedFromReport, true);
+  assert.equal(unsupported.symbol, null);
+  assert.equal(unsupported.unsupportedSymbol, 'SI');
+  assert.equal(unsupported.side, null);
+  assert.deepEqual(unsupported.values, { dte: null, price: null, short: null, long: null, credit: null });
 });

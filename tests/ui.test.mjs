@@ -6,6 +6,7 @@ import { THEME_STORAGE_KEY, nextThemeChoice, themeButtonMeta } from '../web/them
 const indexHtml = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
 const calcHtml = readFileSync(new URL('../web/calculator.html', import.meta.url), 'utf8');
 const stylesCss = readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
+const reportCss = readFileSync(new URL('../web/report.css', import.meta.url), 'utf8');
 const reportJs = readFileSync(new URL('../web/report.js', import.meta.url), 'utf8');
 const appJs = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
 
@@ -90,4 +91,32 @@ test('footer contains 6 equal-height project cards including canonical Portfolio
       assert.ok(footer.includes(title), `${name} footer must include ${title}`);
     }
   }
+});
+
+test('Phase 2C: duplicate #commodity-picker is removed and Master-Detail + pager + handoff button exist', () => {
+  assert.ok(!indexHtml.includes('id="commodity-picker"'), 'index.html must not contain duplicate #commodity-picker');
+  assert.ok(!reportJs.includes('commodity-picker'), 'report.js must not reference #commodity-picker');
+  assert.ok(indexHtml.includes('class="masterDetailWrap"'), 'index.html must wrap board and detail in .masterDetailWrap');
+  assert.ok(indexHtml.includes('id="side-picker"'), 'index.html must keep #side-picker in .detailHeader');
+  assert.ok(indexHtml.includes('id="prev-commodity"') && indexHtml.includes('id="next-commodity"'), 'index.html must include Prev/Next cycling buttons');
+  assert.ok(indexHtml.includes('id="detail-position"'), 'index.html must include k / N position indicator');
+  assert.ok(indexHtml.includes('id="load-in-calc"'), 'index.html must include #load-in-calc handoff link');
+  assert.ok(reportCss.includes('min-width: 1100px') && reportCss.includes('position: sticky'), 'report.css must style desktop sticky Master-Detail >= 1100px');
+});
+
+test('Phase 2C: calculator has 2-column split workbench and handoff notice', () => {
+  assert.ok(calcHtml.includes('class="calcWorkbench"'), 'calculator.html must use .calcWorkbench');
+  assert.ok(calcHtml.includes('class="panel calcTradeCol"'), 'calculator.html must wrap #trade panel in .calcTradeCol');
+  assert.ok(calcHtml.includes('class="calcResultsCol"'), 'calculator.html must wrap results in .calcResultsCol');
+  assert.ok(calcHtml.includes('id="handoff-notice"'), 'calculator.html must include #handoff-notice');
+  assert.ok(stylesCss.includes('min-width: 1024px') && stylesCss.includes('.calcWorkbench'), 'styles.css must define 2-column calculator workbench >= 1024px');
+  assert.ok(appJs.includes('parseCalculatorParams'), 'app.js must parse URLSearchParams via parseCalculatorParams');
+});
+
+test('Phase 2C: mobile nav wraps .navLinks and #themeToggle in .navRight with horizontal scroll instead of hiding links', () => {
+  for (const [name, html] of [['index.html', indexHtml], ['calculator.html', calcHtml]]) {
+    assert.ok(html.includes('<div class="navRight">'), `${name} must wrap navLinks and themeToggle in .navRight`);
+  }
+  assert.ok(!/\.navLinks\s+a\s*\{\s*display:\s*none/i.test(stylesCss), 'styles.css must not hide .navLinks a on mobile');
+  assert.ok(stylesCss.includes('overflow-x: auto;') && stylesCss.includes('scrollbar-width: none;'), 'styles.css must allow horizontal scrolling on mobile .navLinks');
 });

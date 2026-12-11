@@ -1,7 +1,7 @@
-import { initThemeToggle } from './theme.js?v=20261209a';
+import { initThemeToggle } from './theme.js?v=20261211a';
 import {
-  SIDES, STATUS, VERDICT, chartPoints, formatDate, gateRows, ordinal, pct, summarize, verdictSentence,
-} from './report-model.js?v=20261209a';
+  SIDES, STATUS, VERDICT, buildCalculatorUrl, chartPoints, filterCommodities, formatDate, gateRows, matchingSide, ordinal, pct, resolveFilterSelection, summarize, verdictSentence,
+} from './report-model.js?v=20261211a';
 
 initThemeToggle();
 
@@ -60,12 +60,15 @@ function renderBoard() {
   $('verdict-filter').innerHTML = FILTERS.map(([key, label]) =>
     `<button type="button" aria-pressed="${state.filter === key}" data-filter="${key}">${esc(label)}</button>`).join('');
 
-  const rows = report.commodities.filter((c) => {
-    if (state.filter === 'ALL') return true;
-    return c.sides.put.verdict === state.filter || c.sides.call.verdict === state.filter;
-  });
+  const rows = filterCommodities(report.commodities, state.filter);
 
-  $('board').querySelector('tbody').innerHTML = rows.map((c) => {
+  const tbody = $('board').querySelector('tbody');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr class="boardEmptyRow"><td colspan="4" class="boardEmpty">No trades match this filter.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map((c) => {
     const pctile = Math.round(c.price_percentile * 100);
     const activeRow = c.symbol === state.symbol ? ' class="is-row-active"' : '';
     return `
@@ -87,8 +90,8 @@ function renderBoard() {
         </td>
         ${['put', 'call'].map((s) => {
           const isSelected = c.symbol === state.symbol && s === state.side;
-          return `<td><button type="button" class="board-btn${isSelected ? ' is-selected' : ''}" data-symbol="${c.symbol}" data-side="${s}"
-            aria-label="${esc(c.name)} ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}">${chip(c.sides[s].verdict)}</button></td>`;
+          return `<td class="sideCell" data-side="${s}"><button type="button" class="board-btn${isSelected ? ' is-selected' : ''}" data-symbol="${c.symbol}" data-side="${s}"
+            aria-label="${esc(c.name)} ${SIDES[s].short.toLowerCase()}: ${VERDICT[c.sides[s].verdict].label}"><span class="sideMiniLabel" aria-hidden="true">${SIDES[s].short}</span>${chip(c.sides[s].verdict)}</button></td>`;
         }).join('')}
       </tr>`;
   }).join('');
@@ -98,16 +101,33 @@ $('verdict-filter').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-filter]');
   if (!btn) return;
   state.filter = btn.dataset.filter;
-  renderBoard();
+  const resolved = resolveFilterSelection(report.commodities, state.symbol, state.side, state.filter);
+  state.symbol = resolved.symbol;
+  state.side = resolved.side;
+  render();
 });
 
 $('board').addEventListener('click', (e) => {
   const btn = e.target.closest('.board-btn');
   if (!btn) return;
   select(btn.dataset.symbol, btn.dataset.side);
-  $('detail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (window.innerWidth < 1100) {
+    $('detail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   $('detail').focus({ preventScroll: true });
 });
+
+function stepCommodity(delta) {
+  const visible = filterCommodities(report.commodities, state.filter);
+  if (visible.length <= 1) return;
+  const idx = visible.findIndex((c) => c.symbol === state.symbol);
+  const nextIdx = idx === -1 ? 0 : (idx + delta + visible.length) % visible.length;
+  const nextCommodity = visible[nextIdx];
+  select(nextCommodity.symbol, matchingSide(nextCommodity, state.filter, state.side));
+}
+
+$('prev-commodity').addEventListener('click', () => stepCommodity(-1));
+$('next-commodity').addEventListener('click', () => stepCommodity(1));
 
 // ---------- Pickers ----------
 
@@ -257,18 +277,44 @@ function drawChart(c, side) {
 // ---------- Detail ----------
 
 function render() {
-  const c = report.commodities.find((k) => k.symbol === state.symbol);
-  const side = c.sides[state.side];
+  const visible = filterCommodities(report.commodities, state.filter);
+  const c = state.symbol ? report.commodities.find((k) => k.symbol === state.symbol) : null;
   renderBoard();
 
-  radios($('commodity-picker'), report.commodities.map((k) => [k.symbol, `${k.symbol} · ${k.name}`]), state.symbol, (v) => select(v, state.side));
-  radios($('side-picker'), [['put', SIDES.put.short], ['call', SIDES.call.short]], state.side, (v) => select(state.symbol, v));
+  const visibleIdx = c ? visible.findIndex((k) => k.symbol === c.symbol) : -1;
+  $('detail-position').textContent = visible.length && visibleIdx >= 0 ? `${visibleIdx + 1} / ${visible.length}` : '0 / 0';
+  $('prev-commodity').disabled = visible.length <= 1;
+  $('next-commodity').disabled = visible.length <= 1;
+
+  radios($('side-picker'), [['put', SIDES.put.short], ['call', SIDES.call.short]], state.side, (v) => {
+    if (c) select(c.symbol, v);
+  });
+
+  if (!c) {
+    $('detail-heading').textContent = 'No matching trades';
+    $('detail-sub').textContent = 'No commodities in this snapshot match the selected filter.';
+    $('detail-meta').textContent = '0 matches';
+    $('verdict-line').textContent = 'Choose another verdict filter to inspect a trade.';
+    $('load-in-calc').href = 'calculator.html';
+    $('chart-title').textContent = 'No curve to display';
+    $('chart-caption').textContent = '';
+    $('chart').innerHTML = '<p class="note empty">No matching trades for this filter.</p>';
+    $('chart-read').textContent = '';
+    $('chart-table').innerHTML = '';
+    $('gates').innerHTML = '';
+    $('season').hidden = true;
+    $('season-note').textContent = '';
+    return;
+  }
+
+  const side = c.sides[state.side];
 
   $('detail-heading').innerHTML = `${esc(c.name)} ${esc(SIDES[state.side].short.toLowerCase())} ${chip(side.verdict)}`;
   $('detail-sub').textContent =
     `${SIDES[state.side].long}. Options expire ${formatDate(c.expiry_date)}, ${c.days_to_expiry} days after the snapshot.`;
   $('detail-meta').textContent = `${c.exchange} · ${ordinal(Math.round(c.price_percentile * 100))} pctile`;
   $('verdict-line').textContent = verdictSentence(side);
+  $('load-in-calc').href = buildCalculatorUrl(c, state.side);
 
   const dirWord = SIDES[state.side].dir;
   $('chart-title').textContent = `Chance the price ends at least this far ${dirWord} today’s price by expiry`;
@@ -319,6 +365,6 @@ new ResizeObserver(() => {
   const w = $('chart').clientWidth;
   if (Math.abs(w - lastWidth) < 8) return;
   lastWidth = w;
-  const c = report.commodities.find((k) => k.symbol === state.symbol);
-  drawChart(c, c.sides[state.side]);
+  const c = state.symbol ? report.commodities.find((k) => k.symbol === state.symbol) : null;
+  if (c) drawChart(c, c.sides[state.side]);
 }).observe($('chart'));

@@ -132,3 +132,63 @@ export function summarize(report) {
 export function chartPoints(side) {
   return side.curve.filter((p) => p.historical != null);
 }
+
+/** Commodities with at least one side matching the active verdict filter. */
+export function filterCommodities(commodities, filter) {
+  if (!filter || filter === 'ALL') return commodities;
+  return commodities.filter((c) => c.sides.put.verdict === filter || c.sides.call.verdict === filter);
+}
+
+/** Pick the active side on a commodity that respects the active filter. */
+export function matchingSide(commodity, filter, preferredSide = 'put') {
+  if (!commodity) return preferredSide;
+  if (!filter || filter === 'ALL') return preferredSide;
+  if (commodity.sides[preferredSide]?.verdict === filter) return preferredSide;
+  return ['put', 'call'].find((s) => commodity.sides[s]?.verdict === filter) || preferredSide;
+}
+
+/**
+ * Resolve which (symbol, side) should be inspected after a filter change.
+ * Keeps current selection if its (symbol, side) matches; otherwise jumps to the
+ * first visible matching commodity and matching side.
+ */
+export function resolveFilterSelection(commodities, currentSymbol, currentSide, filter) {
+  const visible = filterCommodities(commodities, filter);
+  if (!visible.length) return { symbol: null, side: currentSide, visible };
+  if (!filter || filter === 'ALL') {
+    const match = visible.find((c) => c.symbol === currentSymbol) || visible[0];
+    return { symbol: match.symbol, side: currentSide, visible };
+  }
+  const current = visible.find((c) => c.symbol === currentSymbol);
+  if (current && current.sides[currentSide]?.verdict === filter) {
+    return { symbol: current.symbol, side: currentSide, visible };
+  }
+  const first = visible[0];
+  return { symbol: first.symbol, side: matchingSide(first, filter, 'put'), visible };
+}
+
+/**
+ * Build the calculator handoff URL using only real snapshot fields present on
+ * the commodity/side object (never fabricating prices, strikes, or credits).
+ */
+export function buildCalculatorUrl(commodity, sideKey) {
+  if (!commodity) return 'calculator.html';
+  const params = new URLSearchParams();
+  if (commodity.symbol) params.set('symbol', commodity.symbol);
+  if (sideKey === 'put' || sideKey === 'call') params.set('side', sideKey);
+  if (Number.isFinite(commodity.days_to_expiry) && commodity.days_to_expiry > 0) {
+    params.set('dte', String(commodity.days_to_expiry));
+  }
+  const side = commodity.sides?.[sideKey];
+  const optionalPairs = [
+    ['price', commodity.price],
+    ['short', side?.short_strike],
+    ['long', side?.long_strike],
+    ['credit', side?.credit],
+  ];
+  for (const [key, val] of optionalPairs) {
+    if (Number.isFinite(val) && val > 0) params.set(key, String(val));
+  }
+  const qs = params.toString();
+  return qs ? `calculator.html?${qs}` : 'calculator.html';
+}
